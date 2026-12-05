@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@angx/ngx-chart-kit — accessible Angular charts · Abhishek Singh</title>
+  <meta name="description"
+    content="A free, open-source Angular chart library built on chart.js: every chart also renders a real data table for screen readers, chart.js loads lazily, and colours come from CSS custom properties. Live demo and API.">
+  <meta name="author" content="Abhishek Singh">
+  <meta name="theme-color" content="#0b0e14">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="@angx/ngx-chart-kit — accessible Angular charts">
+  <meta property="og:description"
+    content="chart.js charts for Angular where every chart has a text equivalent. Free and open source.">
+  <meta property="og:url" content="https://coderabhi.in/ngx-chart-kit.html">
+  <meta property="og:image" content="https://coderabhi.in/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@only_abhishek">
+  <meta name="twitter:creator" content="@only_abhishek">
+  <meta name="twitter:image" content="https://coderabhi.in/assets/og-image.png">
+
+  <link rel="canonical" href="https://coderabhi.in/ngx-chart-kit.html">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <script>
+    document.documentElement.className += ' js';
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site" id="siteHeader">
+    <div class="container head-inner">
+      <a href="index.html" class="brand"><img class="logo" src="assets/logo-mark.svg" width="34" height="24"
+          alt="coderabhi logo"> <span class="bname">code<i>rabhi</i></span></a>
+      <div class="head-right">
+        <nav class="menu" id="menu">
+          <a href="index.html#about">About</a>
+          <a href="index.html#skills">Skills</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#opensource">Open source</a>
+          <a href="articles/index.html">Articles</a>
+          <a class="ghost" href="index.html#contact">Get in touch</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container pkg-hero" id="top">
+      <h1 class="reveal"><span class="scope">&#64;angx/</span>ngx-chart-kit</h1>
+
+      <p class="pkg-sub reveal">Charts for Angular that every reader can read. A <code>&lt;canvas&gt;</code> is a
+        bitmap and a screen reader sees nothing in it — so every chart here also renders a real data table, built
+        from the same data the chart draws.</p>
+
+      <div class="pkg-badges reveal">
+        <span class="ok live-stat" data-npm-version="@angx/ngx-chart-kit" hidden></span>
+        <span>MIT</span>
+        <span>Angular 21 · 22</span>
+        <span>chart.js lazy-loaded</span>
+        <span>SSR safe</span>
+        <span class="live-stat" data-npm="@angx/ngx-chart-kit" hidden></span>
+      </div>
+
+      <div class="btn-row reveal">
+        <a class="btn primary" href="#demo">See it running</a>
+        <a class="btn" href="https://www.npmjs.com/package/@angx/ngx-chart-kit" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M0 8h24v8H12v-6H8v6H0V8zm2 2v4h2v-4H2zm12 0v4h2v-4h-2zm4 0v4h4v-4h-4z" />
+          </svg>
+          npm
+        </a>
+        <a class="btn" href="https://github.com/angx-libs/ngx-chart-kit" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5.2 18.3 5.5 18.3 5.5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z" />
+          </svg>
+          Source
+        </a>
+      </div>
+    </div>
+
+    <!-- LIVE DEMO -->
+    <section id="demo">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker">Live demo</span>
+          <h2>The real package, running here</h2>
+          <p>Not a screenshot — the published library, built and embedded below. Press
+            <strong>Show data tables</strong> at the top to reveal the table that normally sits hidden under every
+            chart, and <strong>Dark theme</strong> to watch all of them recolour from CSS without a single input
+            being rebound.
+          </p>
+        </div>
+
+        <div class="demo-wrap reveal">
+          <div class="demo-bar">
+            <i style="background:#f7768e"></i><i style="background:#e0af68"></i><i style="background:#57cf9a"></i>
+            <span style="margin-left:6px">demo</span>
+            <span class="spacer"></span>
+            <a href="demo/ngx-chart-kit/index.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+          </div>
+          <iframe src="demo/ngx-chart-kit/index.html" title="Live demo of @angx/ngx-chart-kit" loading="lazy"></iframe>
+        </div>
+
+        <p class="demo-note reveal">The top panel streams a new value every 1.2 seconds. The chart.js instance is
+          never rebuilt — the data goes through chart.js's own <code
+            style="font-family:var(--mono)">update()</code>, and the hidden table updates with it.</p>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section id="why">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker">Why another one</span>
+          <h2>Four decisions a thin wrapper can't make for you</h2>
+          <p><a style="color:var(--blue)" href="https://www.npmjs.com/package/ng2-charts" target="_blank"
+              rel="noopener">ng2-charts</a> already wraps chart.js for Angular, and a second thin wrapper would be
+            pointless. This one isn't thin: it takes four positions, and each of them costs you some of chart.js's
+            configurability in return.</p>
+        </div>
+
+        <div class="cards reveal">
+          <div class="card plain">
+            <h3>Every chart has a text equivalent</h3>
+            <p class="desc">Each chart renders a real <code>&lt;table&gt;</code> — caption, column headers, row
+              headers — from the same data the canvas draws. Visually hidden by default, fully present in the
+              accessibility tree, and <strong>derived rather than authored</strong>, so it can't drift out of step
+              with the chart. There is no input that turns it off, which is the one piece of configurability this
+              library deliberately refuses.</p>
+          </div>
+          <div class="card plain">
+            <h3>chart.js is never in your initial bundle</h3>
+            <p class="desc">chart.js is around 200&nbsp;KB. It's imported dynamically on first draw, and only the
+              controllers your chart types actually need get registered — never
+              <code>chart.js/auto</code>, which registers everything. The demo above is a 153&nbsp;KB initial bundle
+              with chart.js in a separate 209&nbsp;KB chunk.
+            </p>
+          </div>
+          <div class="card plain">
+            <h3>Colours come from CSS, read at draw time</h3>
+            <p class="desc">Set a few custom properties and your dark-mode switch recolours every chart on the page.
+              No palette threaded through inputs, no theme service. The component watches
+              <code>prefers-color-scheme</code> and the document attribute a theme toggle usually sets, re-reads the
+              resolved CSS and redraws.
+            </p>
+          </div>
+          <div class="card plain">
+            <h3>Signals throughout, updates in place</h3>
+            <p class="desc">Inputs are signals: no <code>ngOnChanges</code>, no string-matching on
+              <code>SimpleChanges</code>, <code>OnPush</code> and zoneless-friendly. Changing an input recomputes the
+              configuration and hands it to <code>update()</code>, so the chart instance, the canvas and any hover
+              state survive. The chart is rebuilt only when the chart.js controller itself has to change.
+            </p>
+          </div>
+        </div>
+
+        <p class="sec-note reveal" style="margin-top:22px"><strong>This is 0.1.0, and it is unproven.</strong> The
+          API is deliberate, but nobody has built an application on it yet — it's shaped the way the demo and the
+          tests needed it, not the way ten production apps needed it. Expect it to move before 1.0, and pin the
+          version if that matters to you.</p>
+      </div>
+    </section>
+
+    <!-- INSTALL / USAGE -->
+    <section id="usage">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker">Usage</span>
+          <h2>Labels down the side, series across the top</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="reveal">
+            <div class="code-block" style="margin-bottom:16px">
+              <div class="cb-bar">install</div>
+              <pre><span class="g">npm</span> i @angx/ngx-chart-kit chart.js</pre>
+            </div>
+
+            <div class="code-block">
+              <div class="cb-bar">component.ts</div>
+              <pre><span class="b">import</span> { NgxChartKitComponent, <span class="b">type</span> ChartKitData }
+  <span class="b">from</span> <span class="g">'@angx/ngx-chart-kit'</span>;
+
+<span class="y">@Component</span>({
+  imports: [NgxChartKitComponent],
+  template: <span class="g">`
+    &lt;chart-kit
+      type="bar"
+      [data]="data()"
+      caption="Revenue by quarter"
+      description="Net revenue in thousands."
+      categoryHeader="Quarter" /&gt;
+  `</span>,
+})
+<span class="b">export class</span> RevenueComponent {
+  <span class="b">readonly</span> data = signal&lt;ChartKitData&gt;({
+    labels: [<span class="g">'Q1'</span>, <span class="g">'Q2'</span>, <span class="g">'Q3'</span>, <span class="g">'Q4'</span>],
+    series: [
+      { label: <span class="g">'Revenue'</span>, data: [820, 905, 960, 1040] },
+      { label: <span class="g">'Costs'</span>, data: [310, 348, 372, 401] },
+    ],
+  });
+}</pre>
+            </div>
+          </div>
+
+          <div class="panel reveal">
+            <p>The data shape is <strong>the shape a table has</strong> — labels down the side, named series across
+              the top. That's what makes the accessible table a mechanical transformation of the chart's own data
+              rather than something you maintain twice.</p>
+            <p><code style="color:var(--blue)">caption</code> is required on purpose. It is the chart's accessible
+              name and the table's <code>&lt;caption&gt;</code>; an optional caption is a caption most charts ship
+              without.</p>
+            <p><code style="color:var(--blue)">null</code> and <code style="color:var(--blue)">undefined</code> mean
+              "no value here". The chart leaves a gap — a line breaks rather than drawing straight through it — and
+              the table says so in words, because a screen reader reads an empty cell as "blank", which doesn't
+              distinguish missing data from a broken table.</p>
+            <p>Call <code style="color:var(--blue)">data.set(...)</code> and the chart animates to the new values
+              with the table following. <code>chart.js</code> is a peer dependency, so you install it alongside and
+              it's shared with anything else in your app that draws.</p>
+            <p>On the server the component renders its table and no canvas, so a server-rendered page ships the
+              chart's data as readable HTML before any JavaScript arrives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- API -->
+    <section id="api">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker">API</span>
+          <h2>Inputs &amp; outputs</h2>
+          <p>Selector: <code style="font-family:var(--mono);color:var(--blue)">&lt;chart-kit&gt;</code></p>
+        </div>
+
+        <div class="api-scroll reveal">
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>data</td>
+                <td>ChartKitData</td>
+                <td>required</td>
+                <td>The data to draw, and the data the table is built from.</td>
+              </tr>
+              <tr>
+                <td>caption</td>
+                <td>string</td>
+                <td>required</td>
+                <td>The chart's accessible name and the table's <code>&lt;caption&gt;</code>.</td>
+              </tr>
+              <tr>
+                <td>type</td>
+                <td>ChartKitType</td>
+                <td>'bar'</td>
+                <td><code>bar</code>, <code>hbar</code>, <code>line</code>, <code>area</code>, <code>pie</code>,
+                  <code>doughnut</code> or <code>radar</code>.
+                </td>
+              </tr>
+              <tr>
+                <td>description</td>
+                <td>string</td>
+                <td>''</td>
+                <td>Longer explanation, referenced by the canvas's <code>aria-describedby</code>.</td>
+              </tr>
+              <tr>
+                <td>categoryHeader</td>
+                <td>string</td>
+                <td>'Category'</td>
+                <td>Header of the table's first column, naming what the row headers are.</td>
+              </tr>
+              <tr>
+                <td>dataTable</td>
+                <td>'hidden' | 'visible'</td>
+                <td>'hidden'</td>
+                <td>Where the table goes. There is deliberately no third value that removes it.</td>
+              </tr>
+              <tr>
+                <td>height</td>
+                <td>number</td>
+                <td>320</td>
+                <td>Height of the drawing area in CSS pixels. Width follows the host.</td>
+              </tr>
+              <tr>
+                <td>stacked</td>
+                <td>boolean</td>
+                <td>false</td>
+                <td>Stack series. Bar and area charts.</td>
+              </tr>
+              <tr>
+                <td>legend</td>
+                <td>boolean</td>
+                <td>true</td>
+                <td>Ignored for a single-series cartesian chart, where a legend of one entry says nothing the
+                  caption hasn't.</td>
+              </tr>
+              <tr>
+                <td>tooltips</td>
+                <td>boolean</td>
+                <td>true</td>
+                <td>Tooltips on hover.</td>
+              </tr>
+              <tr>
+                <td>animate</td>
+                <td>boolean</td>
+                <td>true</td>
+                <td>Forced off when the reader has asked for reduced motion, whatever this is set to.</td>
+              </tr>
+              <tr>
+                <td>beginAtZero</td>
+                <td>boolean</td>
+                <td>true</td>
+                <td>Starts the value axis at zero, so bar lengths stay proportional to their values.</td>
+              </tr>
+              <tr>
+                <td>palette</td>
+                <td>readonly string[]</td>
+                <td>undefined</td>
+                <td>Overrides the palette from TypeScript. The CSS properties are the better route — a colour set
+                  here can't follow a theme change.</td>
+              </tr>
+              <tr>
+                <td>locale</td>
+                <td>string</td>
+                <td>runtime's</td>
+                <td>Locale for the default number formatting.</td>
+              </tr>
+              <tr>
+                <td>valueFormat</td>
+                <td>ChartKitValueFormat</td>
+                <td>locale numbers</td>
+                <td>Formats a value for the table <em>and</em> the tooltip, so the two can't disagree.</td>
+              </tr>
+              <tr>
+                <td>emptyValueText</td>
+                <td>string</td>
+                <td>'No data'</td>
+                <td>Table text for a missing value. Read aloud, so not an empty string.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-scroll reveal" style="margin-top:18px">
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Output</th>
+                <th>Type</th>
+                <th></th>
+                <th>Fires when</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>pointSelect</td>
+                <td>ChartKitPoint</td>
+                <td>—</td>
+                <td>A reader clicks a point. A pointer affordance, supplementary to the table rather than a
+                  replacement for it.</td>
+              </tr>
+              <tr>
+                <td>chartCreate</td>
+                <td>Chart</td>
+                <td>—</td>
+                <td>The chart.js instance is created, and again after a rebuild. The deliberate escape hatch: register
+                  a plugin, read a scale, export an image.</td>
+              </tr>
+              <tr>
+                <td>renderError</td>
+                <td>unknown</td>
+                <td>—</td>
+                <td>The chart.js chunk failed to load, or the canvas refused a 2d context. The table is on the page
+                  either way.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-scroll reveal" style="margin-top:18px">
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>CSS property</th>
+                <th colspan="3">Default</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>--chart-kit-palette</td>
+                <td colspan="3">Eight colour-blind-safe hues, as a comma-separated list</td>
+              </tr>
+              <tr>
+                <td>--chart-kit-series-N</td>
+                <td colspan="3">Overrides palette slot <em>N</em>, 1-based. Past the end, extends it</td>
+              </tr>
+              <tr>
+                <td>--chart-kit-text</td>
+                <td colspan="3">The host's inherited <code>color</code></td>
+              </tr>
+              <tr>
+                <td>--chart-kit-muted</td>
+                <td colspan="3">Text at 74% opacity</td>
+              </tr>
+              <tr>
+                <td>--chart-kit-grid</td>
+                <td colspan="3">Text at 14% opacity</td>
+              </tr>
+              <tr>
+                <td>--chart-kit-surface</td>
+                <td colspan="3">The host's background, or derived from the text's luminance</td>
+              </tr>
+              <tr>
+                <td>--chart-kit-tooltip-bg / -text</td>
+                <td colspan="3">Derived from the text's luminance</td>
+              </tr>
+              <tr>
+                <td>--chart-kit-font</td>
+                <td colspan="3">The host's inherited <code>font-family</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="demo-note reveal">Only the palette, text colour and font have to come from anywhere — everything
+          else is derived from the text colour's luminance, so light text implies a dark surface and a consumer who
+          sets nothing still gets grid lines and tooltips that suit whatever surface the chart landed on. Full
+          documentation, including the exported table helpers and the reasoning behind the default palette, lives in
+          the <a style="color:var(--blue)" href="https://github.com/angx-libs/ngx-chart-kit" target="_blank"
+            rel="noopener">repository README</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="get">
+      <div class="container">
+        <div class="contact reveal">
+          <h2>Free to use, MIT licensed</h2>
+          <p>Use it, fork it, ship it. It's at 0.1.0, so issues telling me where the API is wrong are the most
+            useful thing you can send.</p>
+          <div class="btn-row">
+            <a class="btn primary" href="https://www.npmjs.com/package/@angx/ngx-chart-kit" target="_blank"
+              rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M0 8h24v8H12v-6H8v6H0V8zm2 2v4h2v-4H2zm12 0v4h2v-4h-2zm4 0v4h4v-4h-4z" />
+              </svg>
+              Install from npm
+            </a>
+            <a class="btn" href="https://github.com/angx-libs/ngx-chart-kit" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5.2 18.3 5.5 18.3 5.5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z" />
+              </svg>
+              Source
+            </a>
+          </div>
+          <p style="margin:26px 0 0"><a class="back-link" href="index.html#opensource">← All my open source work</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a class="foot-logo" href="index.html">
+        <img src="assets/logo-mark.svg" width="46" height="33" alt="">
+        <span>code<i>rabhi</i></span>
+      </a>
+    </div>
+    <div class="container foot-inner">
+      <span>© <span id="year">2026</span> Abhishek Singh · coderabhi.in</span>
+      <div class="foot-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#opensource">Open source</a>
+        <a href="https://www.npmjs.com/package/@angx/ngx-chart-kit" target="_blank" rel="noopener">npm</a>
+        <a href="https://github.com/angx-libs/ngx-chart-kit" target="_blank" rel="noopener">Repository</a>
+        <a href="articles/index.html">Articles</a>
+        <a href="https://aitranslate.in" target="_blank" rel="noopener">AITranslate</a>
+        <a href="https://x.com/only_abhishek" target="_blank" rel="noopener">X</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="page.js"></script>
+  <script src="stats.js"></script>
+  <script src="enhance.js"></script>
+</body>
+
+</html>

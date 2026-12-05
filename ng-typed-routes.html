@@ -4,14 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ng-typed-routes — type-safe Angular routing · Abhishek Singh</title>
+  <title>@angx/ng-typed-routes — type-safe Angular routing · Abhishek Singh</title>
   <meta name="description"
     content="Type-safe routing for Angular, generated from your existing app.routes.ts. Rename a route and every stale link becomes a compile error instead of a 404. Free and open source.">
   <meta name="author" content="Abhishek Singh">
   <meta name="theme-color" content="#0b0e14">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ng-typed-routes — type-safe Angular routing">
+  <meta property="og:title" content="@angx/ng-typed-routes — type-safe Angular routing">
   <meta property="og:description"
     content="Rename a route, and every stale link turns red in your editor instead of 404-ing in production.">
   <meta property="og:url" content="https://coderabhi.in/ng-typed-routes.html">
@@ -60,7 +60,7 @@
 
   <main>
     <div class="container pkg-hero" id="top">
-      <h1 class="reveal">ng-typed-routes</h1>
+      <h1 class="reveal"><span class="scope">&#64;angx/</span>ng-typed-routes</h1>
 
       <p class="pkg-sub reveal">Angular routes are strings, and the compiler has never once checked one. Rename a
         route and every <code>routerLink</code> pointing at the old name keeps building, keeps deploying, and fails
@@ -68,16 +68,16 @@
         already have, so those links turn red in your editor instead.</p>
 
       <div class="pkg-badges reveal">
-        <span class="ok live-stat" data-npm-version="ng-typed-routes" hidden></span>
+        <span class="ok live-stat" data-npm-version="@angx/ng-typed-routes" hidden></span>
         <span>MIT</span>
         <span>Angular 22 · TypeScript 6</span>
         <span>Node 22.22+</span>
-        <span class="live-stat" data-npm="ng-typed-routes" hidden></span>
+        <span class="live-stat" data-npm="@angx/ng-typed-routes" hidden></span>
       </div>
 
       <div class="btn-row reveal">
         <a class="btn primary" href="#demo">Break a route and see</a>
-        <a class="btn" href="https://www.npmjs.com/package/ng-typed-routes" target="_blank" rel="noopener">
+        <a class="btn" href="https://www.npmjs.com/package/@angx/ng-typed-routes" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M0 8h24v8H12v-6H8v6H0V8zm2 2v4h2v-4H2zm12 0v4h2v-4h-2zm4 0v4h4v-4h-4z" />
           </svg>
@@ -196,11 +196,18 @@ router.navigate(routes.users.detail.orders, {
           <h2>One command, then one script in CI</h2>
         </div>
 
+        <p class="sec-note reveal" style="margin:0 0 22px"><strong>2.0.0 is published under a new name:
+            <code>&#64;angx/ng-typed-routes</code>.</strong> The old unscoped <code>ng-typed-routes</code> package has
+          been unpublished, so it is no longer installable at any version — if it is in a lockfile, that install is
+          already failing, and the fix is to switch to the scoped name. The CLI binary is still
+          <code>ng-typed-routes</code>, and the config file is still
+          <code>ng-typed-routes.config.json</code>; only the package name moved.</p>
+
         <div class="about-grid">
           <div class="reveal">
             <div class="code-block" style="margin-bottom:16px">
               <div class="cb-bar">install</div>
-              <pre><span class="g">ng</span> add ng-typed-routes</pre>
+              <pre><span class="g">ng</span> add @angx/ng-typed-routes</pre>
             </div>
 
             <div class="code-block">
@@ -338,7 +345,7 @@ ng-typed-routes check</pre>
           <p>Early days, so issues and pull requests are especially welcome — particularly if you have a route
             shape the generator trips over.</p>
           <div class="btn-row">
-            <a class="btn primary" href="https://www.npmjs.com/package/ng-typed-routes" target="_blank"
+            <a class="btn primary" href="https://www.npmjs.com/package/@angx/ng-typed-routes" target="_blank"
               rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M0 8h24v8H12v-6H8v6H0V8zm2 2v4h2v-4H2zm12 0v4h2v-4h-2zm4 0v4h4v-4h-4z" />
@@ -373,7 +380,7 @@ ng-typed-routes check</pre>
       <div class="foot-links">
         <a href="index.html">Home</a>
         <a href="index.html#opensource">Open source</a>
-        <a href="https://www.npmjs.com/package/ng-typed-routes" target="_blank" rel="noopener">npm</a>
+        <a href="https://www.npmjs.com/package/@angx/ng-typed-routes" target="_blank" rel="noopener">npm</a>
         <a href="https://github.com/asingh0601/ng-typed-routes" target="_blank" rel="noopener">Repository</a>
         <a href="articles/index.html">Articles</a>
         <a href="https://aitranslate.in" target="_blank" rel="noopener">AITranslate</a>

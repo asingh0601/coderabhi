@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@angx/ngx-admin-shell — Angular admin layout shell · Abhishek Singh</title>
+  <meta name="description"
+    content="A free, open-source Angular layout shell for admin applications: a nested sidebar described as configuration, an off-canvas drawer below 992px, breadcrumbs derived from your routes, and per-item visibility predicates. Live demo and API.">
+  <meta name="author" content="Abhishek Singh">
+  <meta name="theme-color" content="#0b0e14">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="@angx/ngx-admin-shell — Angular admin layout shell">
+  <meta property="og:description"
+    content="The chrome around an admin app — sidebar, drawer, breadcrumbs — as configuration. Free and open source.">
+  <meta property="og:url" content="https://coderabhi.in/ngx-admin-shell.html">
+  <meta property="og:image" content="https://coderabhi.in/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@only_abhishek">
+  <meta name="twitter:creator" content="@only_abhishek">
+  <meta name="twitter:image" content="https://coderabhi.in/assets/og-image.png">
+
+  <link rel="canonical" href="https://coderabhi.in/ngx-admin-shell.html">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <script>
+    document.documentElement.className += ' js';
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site" id="siteHeader">
+    <div class="container head-inner">
+      <a href="index.html" class="brand"><img class="logo" src="assets/logo-mark.svg" width="34" height="24"
+          alt="coderabhi logo"> <span class="bname">code<i>rabhi</i></span></a>
+      <div class="head-right">
+        <nav class="menu" id="menu">
+          <a href="index.html#about">About</a>
+          <a href="index.html#skills">Skills</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#opensource">Open source</a>
+          <a href="articles/index.html">Articles</a>
+          <a class="ghost" href="index.html#contact">Get in touch</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container pkg-hero" id="top">
+      <h1 class="reveal"><span class="scope">&#64;angx/</span>ngx-admin-shell</h1>
+
+      <p class="pkg-sub reveal">The chrome around an admin application — nested sidebar, off-canvas drawer,
+        breadcrumbs — described as configuration instead of rebuilt by hand on every project. Depends on nothing but
+        Angular and its router.</p>
+
+      <div class="pkg-badges reveal">
+        <span class="ok live-stat" data-npm-version="@angx/ngx-admin-shell" hidden></span>
+        <span>MIT</span>
+        <span>Angular 21 · 22</span>
+        <span>no CSS framework</span>
+        <span>SSR safe</span>
+        <span class="live-stat" data-npm="@angx/ngx-admin-shell" hidden></span>
+      </div>
+
+      <div class="btn-row reveal">
+        <a class="btn primary" href="#demo">See it running</a>
+        <a class="btn" href="https://www.npmjs.com/package/@angx/ngx-admin-shell" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M0 8h24v8H12v-6H8v6H0V8zm2 2v4h2v-4H2zm12 0v4h2v-4h-2zm4 0v4h4v-4h-4z" />
+          </svg>
+          npm
+        </a>
+        <a class="btn" href="https://github.com/angx-libs/ngx-admin-shell" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5.2 18.3 5.5 18.3 5.5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z" />
+          </svg>
+          Source
+        </a>
+      </div>
+    </div>
+
+    <!-- LIVE DEMO -->
+    <section id="demo">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker">Live demo</span>
+          <h2>The real package, running here</h2>
+          <p>Not a screenshot — the published library, built and embedded below. Click through the menu and watch the
+            breadcrumbs: nothing on those pages builds a trail, it comes out of the route tree. Then flip the
+            <strong>Admin</strong> switch in the header to see <em>Settings → Team</em> disappear. The drawer needs
+            no separate tab — the frame below <em>is</em> the viewport the shell measures, so on a phone, or in the
+            frame's own tab under 992px, the sidebar becomes an off-canvas drawer without a second template.
+          </p>
+        </div>
+
+        <div class="demo-wrap reveal">
+          <div class="demo-bar">
+            <i style="background:#f7768e"></i><i style="background:#e0af68"></i><i style="background:#57cf9a"></i>
+            <span style="margin-left:6px">demo</span>
+            <span class="spacer"></span>
+            <a href="demo/ngx-admin-shell/index.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+          </div>
+          <iframe src="demo/ngx-admin-shell/index.html" title="Live demo of @angx/ngx-admin-shell"
+            loading="lazy"></iframe>
+        </div>
+
+        <p class="demo-note reveal">The demo's menu has two deliberately awkward entries. <strong>Reports</strong>
+          owns no route at all, so it renders as a button that expands and navigates nowhere. <strong>Billing</strong>
+          is in the config too, but its only child is gated off — so the heading hides itself rather than opening onto
+          nothing. <strong>Audit log</strong> is the opposite case: a page with no menu entry, whose breadcrumb label
+          falls back to the URL segment, title-cased.</p>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section id="why">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker">The parts worth explaining</span>
+          <h2>Two of these you can't guess from a screenshot</h2>
+          <p>A sidebar and a header are easy to picture. The visibility rules and the breadcrumb derivation are where
+            the design decisions are, and they're what stops this being a styling exercise.</p>
+        </div>
+
+        <div class="cards reveal">
+          <div class="card plain">
+            <h3>Visibility predicates, and what they cascade into</h3>
+            <p class="desc">Each item can carry <code>canShow: () =&gt; boolean</code>. The shell calls it inside its
+              own <code>computed</code>, so reading a signal in there is enough — flip
+              <code>auth.isAdmin()</code> and the item appears or disappears while your menu stays a plain constant.
+              The library knows nothing about auth, which is the point.</p>
+            <p class="desc">Two rules decide what survives. An item whose predicate returns <code>false</code> is
+              dropped, subtree and all. An item that <em>declared</em> children but has none left is dropped too —
+              <strong>unless it has a route of its own</strong>: an empty heading is a dead control, so it goes, but
+              a page whose sub-pages were gated off is still a page. That cascades upwards.
+            </p>
+            <p class="desc">Hiding a menu entry is not a route guard, and the shell doesn't pretend otherwise. Guard
+              the route as well.</p>
+          </div>
+          <div class="card plain">
+            <h3>Breadcrumbs walked out of the route tree</h3>
+            <p class="desc">The trail is built from the activated route tree, one crumb per route that consumed URL
+              segments — so <code>path: 'reports/sales'</code> is one crumb, not two. A label comes from the route's
+              <code>data.adminCrumb</code>, then from the menu entry matching that URL, and failing both from the URL
+              segment itself, title-cased. A page nobody described still reads <em>Home / Audit log</em> rather than
+              nothing, and the last crumb — the page you're on — isn't a link.
+            </p>
+            <p class="desc">For the crumb only the page knows, like a record's name, inject
+              <code>AdminBreadcrumbService</code> and call <code>setTrailing('Order 4812')</code>. There's no
+              <code>clear()</code> to remember: the override is dropped when the next navigation starts.</p>
+          </div>
+          <div class="card plain">
+            <h3>One markup path for both layouts</h3>
+            <p class="desc">Below 992px the sidebar becomes a drawer — backdrop, focus trap, Escape to close, focus
+              returned to the trigger, <code>inert</code> on whichever side isn't active. There is no mobile
+              template. The breakpoint lives in a media query rather than a custom property, because a media query
+              can't read one, and that's what lets a phone get the right layout straight out of server-rendered HTML
+              instead of waiting for <code>matchMedia</code>.</p>
+          </div>
+          <div class="card plain">
+            <h3>Slots, not assumptions</h3>
+            <p class="desc">Brand, header, user menu and footer are content projection; icons are one template you
+              provide, handed each item's opaque <code>icon</code> key. No icon font ships with this, no theme ships
+              with this. The CSS is structure plus a neutral palette, every value a custom property on the host, so
+              restyling means redeclaring a value rather than out-specificing a selector.</p>
+          </div>
+        </div>
+
+        <p class="sec-note reveal" style="margin-top:22px"><strong>This is 0.1.0, and the API is unproven.</strong>
+          It's shaped the way the demo and the tests needed it, not the way ten applications needed it — the 992px
+          breakpoint isn't configurable yet, and that's exactly the kind of thing this version exists to find out.
+          Expect it to move before 1.0.</p>
+      </div>
+    </section>
+
+    <!-- INSTALL / USAGE -->
+    <section id="usage">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker">Usage</span>
+          <h2>A menu tree and a crumb per route</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="reveal">
+            <div class="code-block" style="margin-bottom:16px">
+              <div class="cb-bar">install</div>
+              <pre><span class="g">npm</span> i @angx/ngx-admin-shell</pre>
+            </div>
+
+            <div class="code-block" style="margin-bottom:16px">
+              <div class="cb-bar">app.component.ts</div>
+              <pre><span class="b">import</span> { NgxAdminShellComponent, <span class="b">type</span> AdminMenuItem }
+  <span class="b">from</span> <span class="g">'@angx/ngx-admin-shell'</span>;
+
+<span class="y">@Component</span>({
+  imports: [NgxAdminShellComponent, RouterOutlet],
+  template: <span class="g">`
+    &lt;admin-shell [menu]="menu"&gt;
+      &lt;span admin-brand&gt;Acme Admin&lt;/span&gt;
+      &lt;router-outlet /&gt;
+    &lt;/admin-shell&gt;
+  `</span>,
+})
+<span class="b">export class</span> AppComponent {
+  <span class="b">protected readonly</span> menu: <span class="b">readonly</span> AdminMenuItem[] = [
+    { label: <span class="g">'Dashboard'</span>, route: <span class="g">'/dashboard'</span>, icon: <span class="g">'gauge'</span> },
+    { label: <span class="g">'Orders'</span>, route: <span class="g">'/orders'</span>, icon: <span class="g">'cart'</span>, badge: 12 },
+    {
+      label: <span class="g">'Reports'</span>,  <span class="c">// no route: expands, navigates nowhere</span>
+      icon: <span class="g">'chart'</span>,
+      children: [
+        { label: <span class="g">'Sales'</span>, route: <span class="g">'/reports/sales'</span> },
+        { label: <span class="g">'Team'</span>, route: <span class="g">'/reports/team'</span>,
+          canShow: () =&gt; <span class="b">this</span>.auth.isAdmin() },
+      ],
+    },
+  ];
+}</pre>
+            </div>
+
+            <div class="code-block">
+              <div class="cb-bar">app.routes.ts</div>
+              <pre><span class="b">export const</span> routes: Routes = [
+  { path: <span class="g">'dashboard'</span>, component: Dashboard,
+    data: { adminCrumb: <span class="g">'Dashboard'</span> } },
+  { path: <span class="g">'reports/sales'</span>, component: Sales,
+    data: { adminCrumb: <span class="g">'Sales'</span> } },
+];</pre>
+            </div>
+          </div>
+
+          <div class="panel reveal">
+            <p><strong>That's the whole integration.</strong> <code
+                style="color:var(--blue)">adminCrumb</code> is the only thing the shell reads from a route;
+              everything else stays an ordinary Angular route config.</p>
+            <p><strong>The active item comes from the router</strong>, matched by whole path segments — so
+              <code>/orders</code> lights up on <code>/orders/42</code> but not on <code>/orders-archive</code>, and
+              the deepest match wins. <code style="color:var(--blue)">exact: true</code> requires the full URL, which
+              is what an index route like <code>/</code> needs.
+            </p>
+            <p>The group containing the active item opens itself. Arrow keys walk the tree — up and down between
+              rows, right to open a group, left to close it or step to the parent — on top of behaviour that already
+              works with Tab alone, because the nav is a nested list of real links and buttons rather than a
+              <code>role="tree"</code>.
+            </p>
+            <p>The sidebar's collapsed state is remembered in <code>localStorage</code> whether or not you bind it.
+              The mobile drawer isn't: a drawer that reopened itself on the next page load would be a surprise, not a
+              convenience.</p>
+            <p>An appearance switcher ships separately as
+              <code style="color:var(--blue)">&lt;admin-appearance-toggle&gt;</code>. Nothing in the shell imports
+              it, so an app with its own theming pays nothing for it.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- API -->
+    <section id="api">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker">API</span>
+          <h2>Menu items</h2>
+          <p>One entry of the tree passed to
+            <code style="font-family:var(--mono);color:var(--blue)">&lt;admin-shell [menu]&gt;</code>
+          </p>
+        </div>
+
+        <div class="api-scroll reveal">
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Required</th>
+                <th>What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>label</td>
+                <td>string</td>
+                <td>yes</td>
+                <td>Visible text, and the breadcrumb label when a route matches this item.</td>
+              </tr>
+              <tr>
+                <td>route</td>
+                <td>string | readonly unknown[]</td>
+                <td>no</td>
+                <td>Where it navigates; passed to <code>routerLink</code>. Omit it for a heading, which then renders
+                  as a toggle button.</td>
+              </tr>
+              <tr>
+                <td>icon</td>
+                <td>string</td>
+                <td>no</td>
+                <td>Opaque key handed to your <code>*adminIcon</code> template. The shell never interprets it.</td>
+              </tr>
+              <tr>
+                <td>badge</td>
+                <td>string | number | null</td>
+                <td>no</td>
+                <td>Rendered in the item's badge slot. <code>null</code>, <code>undefined</code> and <code>''</code>
+                  render nothing.</td>
+              </tr>
+              <tr>
+                <td>children</td>
+                <td>readonly AdminMenuItem[]</td>
+                <td>no</td>
+                <td>Nested items, to any depth.</td>
+              </tr>
+              <tr>
+                <td>canShow</td>
+                <td>() =&gt; boolean</td>
+                <td>no</td>
+                <td>Visibility gate, called inside the shell's own <code>computed</code> — read a signal in it and
+                  the menu follows your permissions.</td>
+              </tr>
+              <tr>
+                <td>exact</td>
+                <td>boolean</td>
+                <td>no</td>
+                <td>Match the whole URL rather than a path prefix.</td>
+              </tr>
+              <tr>
+                <td>id</td>
+                <td>string</td>
+                <td>no</td>
+                <td>Stable identity for the subtree's DOM id and the remembered expansion. Defaults to the item's
+                  position in the tree.</td>
+              </tr>
+              <tr>
+                <td>data</td>
+                <td>Record&lt;string, unknown&gt;</td>
+                <td>no</td>
+                <td>Yours. The shell ignores it.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sec-head reveal" style="margin-top:34px">
+          <h2>Inputs</h2>
+          <p>Selector: <code style="font-family:var(--mono);color:var(--blue)">&lt;admin-shell&gt;</code>, exported
+            as <code style="font-family:var(--mono);color:var(--blue)">adminShell</code></p>
+        </div>
+
+        <div class="api-scroll reveal">
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>menu</td>
+                <td>readonly AdminMenuItem[]</td>
+                <td>[]</td>
+                <td>The menu tree. Pass a signal and the sidebar follows it.</td>
+              </tr>
+              <tr>
+                <td>breadcrumbs</td>
+                <td>boolean</td>
+                <td>true</td>
+                <td>Render the trail above the projected content.</td>
+              </tr>
+              <tr>
+                <td>homeCrumb</td>
+                <td>AdminCrumb | null</td>
+                <td>null</td>
+                <td>Prepended to the trail, and the whole trail on the home page itself.</td>
+              </tr>
+              <tr>
+                <td>collapsible</td>
+                <td>boolean</td>
+                <td>true</td>
+                <td>Offer the desktop collapse control. Doesn't affect the mobile drawer.</td>
+              </tr>
+              <tr>
+                <td>collapsed</td>
+                <td>boolean <span class="muted-cell">two-way</span></td>
+                <td>false</td>
+                <td>Whether the desktop sidebar is an icon rail. Remembered in <code>localStorage</code> either way.
+                </td>
+              </tr>
+              <tr>
+                <td>labels</td>
+                <td>Partial&lt;AdminShellLabels&gt;</td>
+                <td>{}</td>
+                <td>Every string the shell renders itself — menu, skip link, breadcrumb, collapse control — for
+                  translation or rewording.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sec-head reveal" style="margin-top:34px">
+          <h2>Slots</h2>
+          <p>Projected by attribute. All optional; an empty slot takes no space.</p>
+        </div>
+
+        <div class="api-scroll reveal">
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Slot</th>
+                <th colspan="3">Where it lands</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>admin-brand</td>
+                <td colspan="3">Header, beside the drawer trigger</td>
+              </tr>
+              <tr>
+                <td>admin-header</td>
+                <td colspan="3">Header, the stretching middle</td>
+              </tr>
+              <tr>
+                <td>admin-user</td>
+                <td colspan="3">Header, far end</td>
+              </tr>
+              <tr>
+                <td>admin-footer</td>
+                <td colspan="3">Page footer (<code>contentinfo</code>)</td>
+              </tr>
+              <tr>
+                <td>admin-menu-icon</td>
+                <td colspan="3">Replaces the built-in hamburger glyph</td>
+              </tr>
+              <tr>
+                <td><span class="muted-cell">(default)</span></td>
+                <td colspan="3"><code>&lt;main&gt;</code>, under the breadcrumbs — usually your
+                  <code>&lt;router-outlet /&gt;</code>
+                </td>
+              </tr>
+              <tr>
+                <td>*adminIcon</td>
+                <td colspan="3">One template, used for every item's icon; receives the key, the item and whether it
+                  is active</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="demo-note reveal"><code style="font-family:var(--mono)">openDrawer()</code>,
+          <code style="font-family:var(--mono)">closeDrawer()</code>,
+          <code style="font-family:var(--mono)">toggleDrawer()</code> and
+          <code style="font-family:var(--mono)">toggleCollapsed()</code> are public, as are the
+          <code style="font-family:var(--mono)">compact()</code>,
+          <code style="font-family:var(--mono)">drawerOpen()</code>,
+          <code style="font-family:var(--mono)">activeKey()</code> and
+          <code style="font-family:var(--mono)">crumbs()</code> signals, so you can drive the shell from your own
+          header. The full list of custom properties, the accessibility notes and what the library deliberately does
+          not do are in the <a style="color:var(--blue)" href="https://github.com/angx-libs/ngx-admin-shell"
+            target="_blank" rel="noopener">repository README</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="get">
+      <div class="container">
+        <div class="contact reveal">
+          <h2>Free to use, MIT licensed</h2>
+          <p>Use it, fork it, ship it. It's at 0.1.0, so if the breakpoint or the menu shape is wrong for your
+            application, an issue saying what you need is the most useful thing you can send.</p>
+          <div class="btn-row">
+            <a class="btn primary" href="https://www.npmjs.com/package/@angx/ngx-admin-shell" target="_blank"
+              rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M0 8h24v8H12v-6H8v6H0V8zm2 2v4h2v-4H2zm12 0v4h2v-4h-2zm4 0v4h4v-4h-4z" />
+              </svg>
+              Install from npm
+            </a>
+            <a class="btn" href="https://github.com/angx-libs/ngx-admin-shell" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5.2 18.3 5.5 18.3 5.5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z" />
+              </svg>
+              Source
+            </a>
+          </div>
+          <p style="margin:26px 0 0"><a class="back-link" href="index.html#opensource">← All my open source work</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a class="foot-logo" href="index.html">
+        <img src="assets/logo-mark.svg" width="46" height="33" alt="">
+        <span>code<i>rabhi</i></span>
+      </a>
+    </div>
+    <div class="container foot-inner">
+      <span>© <span id="year">2026</span> Abhishek Singh · coderabhi.in</span>
+      <div class="foot-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#opensource">Open source</a>
+        <a href="https://www.npmjs.com/package/@angx/ngx-admin-shell" target="_blank" rel="noopener">npm</a>
+        <a href="https://github.com/angx-libs/ngx-admin-shell" target="_blank" rel="noopener">Repository</a>
+        <a href="articles/index.html">Articles</a>
+        <a href="https://aitranslate.in" target="_blank" rel="noopener">AITranslate</a>
+        <a href="https://x.com/only_abhishek" target="_blank" rel="noopener">X</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="page.js"></script>
+  <script src="stats.js"></script>
+  <script src="enhance.js"></script>
+</body>
+
+</html>

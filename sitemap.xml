@@ -36,6 +36,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://coderabhi.in/ngx-chart-kit.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coderabhi.in/ngx-admin-shell.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://coderabhi.in/articles/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

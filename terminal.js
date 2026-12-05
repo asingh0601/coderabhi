@@ -113,7 +113,9 @@
     'ng-typed-routes': 'ng-typed-routes.html',
     'ngx-circle-chart': 'ngx-circle-chart.html',
     'ngx-modern-calendar': 'ngx-modern-calendar.html',
-    'ngx-easy-captcha': 'ngx-easy-captcha.html'
+    'ngx-easy-captcha': 'ngx-easy-captcha.html',
+    'ngx-chart-kit': 'ngx-chart-kit.html',
+    'ngx-admin-shell': 'ngx-admin-shell.html'
   };
 
   function go(id) {

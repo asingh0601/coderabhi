@@ -135,7 +135,9 @@
       { label: 'ng-typed-routes', href: 'ng-typed-routes.html', kind: 'Page' },
       { label: 'ngx-circle-chart', href: 'ngx-circle-chart.html', kind: 'Page' },
       { label: 'ngx-modern-calendar', href: 'ngx-modern-calendar.html', kind: 'Page' },
-      { label: 'ngx-easy-captcha', href: 'ngx-easy-captcha.html', kind: 'Page' }
+      { label: 'ngx-easy-captcha', href: 'ngx-easy-captcha.html', kind: 'Page' },
+      { label: 'ngx-chart-kit', href: 'ngx-chart-kit.html', kind: 'Page' },
+      { label: 'ngx-admin-shell', href: 'ngx-admin-shell.html', kind: 'Page' }
     ].forEach(function (p) {
       if (p.href !== here) items.push(p);
     });
