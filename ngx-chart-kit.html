@@ -116,7 +116,9 @@
           <iframe src="demo/ngx-chart-kit/index.html" title="Live demo of @angx/ngx-chart-kit" loading="lazy"></iframe>
         </div>
 
-        <p class="demo-note reveal">The top panel streams a new value every 1.2 seconds. The chart.js instance is
+        <p class="demo-note reveal">Below the gallery is a rebuild of real dashboard panels with this library —
+          stat tiles, a stacked count bar, a payments area and a service-mix pill whose legend is ordinary markup,
+          because a share belongs beside its label. The top panel streams a new value every 1.2 seconds. The chart.js instance is
           never rebuilt — the data goes through chart.js's own <code
             style="font-family:var(--mono)">update()</code>, and the hidden table updates with it.</p>
       </div>
@@ -147,7 +149,7 @@
             <h3>chart.js is never in your initial bundle</h3>
             <p class="desc">chart.js is around 200&nbsp;KB. It's imported dynamically on first draw, and only the
               controllers your chart types actually need get registered — never
-              <code>chart.js/auto</code>, which registers everything. The demo above is a 153&nbsp;KB initial bundle
+              <code>chart.js/auto</code>, which registers everything. The demo above is a 176&nbsp;KB initial bundle
               with chart.js in a separate 209&nbsp;KB chunk.
             </p>
           </div>
@@ -169,10 +171,52 @@
           </div>
         </div>
 
-        <p class="sec-note reveal" style="margin-top:22px"><strong>This is 0.1.0, and it is unproven.</strong> The
-          API is deliberate, but nobody has built an application on it yet — it's shaped the way the demo and the
-          tests needed it, not the way ten production apps needed it. Expect it to move before 1.0, and pin the
-          version if that matters to you.</p>
+
+        <div class="sec-head reveal" style="margin-top:46px">
+          <span class="kicker">1.0.0</span>
+          <h2>And the things a dashboard actually asks for</h2>
+          <p>The four positions above are what the library is; these are what a real page needed once the panels
+            were rebuilt with it.</p>
+        </div>
+
+        <div class="cards reveal">
+          <div class="card plain">
+            <h3>Mixed forms, two value axes, stack groups</h3>
+            <p class="desc">A <code>type</code> on one series draws it as a line over the bars, on the same axes,
+              with one legend and one table. An <code>axis: 'right'</code> adds a second value axis — ticks and a
+              border, no second set of grid lines. A <code>stack</code> name stacks only the series sharing it, so
+              some series stack while another stands apart.</p>
+          </div>
+          <div class="card plain">
+            <h3>Restrained by default, adjustable everywhere</h3>
+            <p class="desc">A chart is chrome around a number, so bars are 62% of their slot with a 2px corner, an
+              area is a 12% wash under its line, grid lines sit at 9% of the text colour and no axis draws a spine.
+              <code>seriesStyle</code> carries the rest — bar width and radius, fill opacity, tension, point and
+              line size — as defaults or per series.
+            </p>
+          </div>
+          <div class="card plain">
+            <h3>Corners decided per bar, not per dataset</h3>
+            <p class="desc">chart.js rounds a stacked bar per segment, so a last series that is a sliver takes the
+              radius and the bar reads square. Here the first segment that contributes anything takes the leading
+              corners and the last takes the trailing ones, zeroes skipped, nothing between them rounded.
+              <code>barEnds</code> picks: <code>'end'</code> for a column that sits on its axis, <code>'both'</code>
+              for a pill floating in a card.
+            </p>
+          </div>
+          <div class="card plain">
+            <h3>Bounds, states and a table you can click</h3>
+            <p class="desc"><code>axisMax</code> set to a stack's total makes a summary bar fill its card instead of
+              stopping at a round number; <code>axisStep: 1</code> keeps a count axis off halves. Loading, empty and
+              error are built in with their own text, and <code>selectable</code> renders each table value as a
+              button that emits the point — so a drill-down works from the keyboard, not just from the canvas.</p>
+          </div>
+        </div>
+
+        <p class="sec-note reveal" style="margin-top:22px"><strong>This is 1.0.0, the first released
+            version.</strong> 0.1.0 was built and tagged but never published, so there is nothing to migrate from.
+          From here on a breaking change to the public API means a major version. 149 unit tests cover the
+          configuration the component hands to chart.js, which is where a wrapper's bugs live.</p>
       </div>
     </section>
 
@@ -277,7 +321,8 @@
                 <td>ChartKitType</td>
                 <td>'bar'</td>
                 <td><code>bar</code>, <code>hbar</code>, <code>line</code>, <code>area</code>, <code>pie</code>,
-                  <code>doughnut</code> or <code>radar</code>.
+                  <code>doughnut</code> or <code>radar</code>. One series may override it, which is how a
+                  line is drawn over bars.
                 </td>
               </tr>
               <tr>
@@ -300,9 +345,16 @@
               </tr>
               <tr>
                 <td>height</td>
-                <td>number</td>
+                <td>number | string</td>
                 <td>320</td>
-                <td>Height of the drawing area in CSS pixels. Width follows the host.</td>
+                <td>Pixels, or any CSS length — <code>'60vh'</code>, <code>'clamp(14rem, 30vw, 24rem)'</code>.
+                  Width follows the host.</td>
+              </tr>
+              <tr>
+                <td>aspectRatio</td>
+                <td>string | number</td>
+                <td>undefined</td>
+                <td>Set instead of <code>height</code> to hold a shape as the column resizes.</td>
               </tr>
               <tr>
                 <td>stacked</td>
@@ -316,6 +368,12 @@
                 <td>true</td>
                 <td>Ignored for a single-series cartesian chart, where a legend of one entry says nothing the
                   caption hasn't.</td>
+              </tr>
+              <tr>
+                <td>legendPosition</td>
+                <td>'top' | 'bottom' | 'left' | 'right'</td>
+                <td>'bottom'</td>
+                <td>Where the legend sits.</td>
               </tr>
               <tr>
                 <td>tooltips</td>
@@ -353,6 +411,72 @@
                 <td>ChartKitValueFormat</td>
                 <td>locale numbers</td>
                 <td>Formats a value for the table <em>and</em> the tooltip, so the two can't disagree.</td>
+              </tr>
+              <tr>
+                <td>axisFormat</td>
+                <td>ChartKitAxisFormat</td>
+                <td>undefined</td>
+                <td>Formats a value-axis tick. Told which axis, so the left and the right can differ.</td>
+              </tr>
+              <tr>
+                <td>categoryFormat</td>
+                <td>ChartKitCategoryFormat</td>
+                <td>undefined</td>
+                <td>Shortens a category label for its tick. The table keeps the full one.</td>
+              </tr>
+              <tr>
+                <td>seriesStyle</td>
+                <td>ChartKitSeriesStyle</td>
+                <td>undefined</td>
+                <td>Line, area and bar defaults — width, radius, fill opacity, tension, point size, <code>barEnds</code> — overridable on one series.</td>
+              </tr>
+              <tr>
+                <td>axes</td>
+                <td>'both' | 'category' | 'value' | 'none'</td>
+                <td>'both'</td>
+                <td>Which axes to draw. <code>'none'</code> leaves a bare plot area, which is what a summary bar in a card wants. Hides ink, never data: the table is unchanged.</td>
+              </tr>
+              <tr>
+                <td>axisMin / axisMax</td>
+                <td>number</td>
+                <td>undefined</td>
+                <td>Bounds for the primary value axis. <code>axisMax</code> set to a stack's total makes a summary bar fill its card.</td>
+              </tr>
+              <tr>
+                <td>axisStep</td>
+                <td>number</td>
+                <td>undefined</td>
+                <td>Interval between value-axis ticks. <code>1</code> for a count, which has no half.</td>
+              </tr>
+              <tr>
+                <td>cutout</td>
+                <td>string | number</td>
+                <td>'62%'</td>
+                <td>Hole size of a doughnut.</td>
+              </tr>
+              <tr>
+                <td>showShare</td>
+                <td>boolean</td>
+                <td>false</td>
+                <td>Appends each value's share of its series total — <code>1,200 (24%)</code> — in the table and the tooltip alike.</td>
+              </tr>
+              <tr>
+                <td>selectable</td>
+                <td>boolean</td>
+                <td>false</td>
+                <td>Renders table values as buttons that emit <code>pointSelect</code>, so a drill-down is reachable from the keyboard.</td>
+              </tr>
+              <tr>
+                <td>loading</td>
+                <td>boolean</td>
+                <td>false</td>
+                <td>Shows the loading state instead of drawing.</td>
+              </tr>
+              <tr>
+                <td>loadingText / emptyText / errorText</td>
+                <td>string</td>
+                <td>built-in</td>
+                <td>Text for the three built-in states.</td>
               </tr>
               <tr>
                 <td>emptyValueText</td>
@@ -459,8 +583,8 @@
       <div class="container">
         <div class="contact reveal">
           <h2>Free to use, MIT licensed</h2>
-          <p>Use it, fork it, ship it. It's at 0.1.0, so issues telling me where the API is wrong are the most
-            useful thing you can send.</p>
+          <p>Use it, fork it, ship it. It's at 1.0.0, so the API is settled — issues telling me where it is
+            still wrong are the most useful thing you can send.</p>
           <div class="btn-row">
             <a class="btn primary" href="https://www.npmjs.com/package/@angx/ngx-chart-kit" target="_blank"
               rel="noopener">
