@@ -38,6 +38,51 @@
   </script>
 
   <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://coderabhi.in/#person",
+        "name": "Abhishek Singh",
+        "url": "https://coderabhi.in/",
+        "jobTitle": "Lead Engineer",
+        "knowsAbout": [
+          "Backend engineering",
+          "Distributed systems",
+          "Cloud architecture",
+          "AI product engineering"
+        ],
+        "sameAs": [
+          "https://github.com/asingh0601",
+          "https://www.npmjs.com/~onlyabhishek",
+          "https://marketplace.visualstudio.com/publishers/er-abhishek"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://aitranslate.in/#app",
+        "name": "AITranslate",
+        "url": "https://aitranslate.in",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Translates documents and images while keeping the original layout intact.",
+        "author": { "@id": "https://coderabhi.in/#person" },
+        "creator": { "@id": "https://coderabhi.in/#person" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://coderabhi.in/#website",
+        "url": "https://coderabhi.in/",
+        "name": "coderabhi",
+        "publisher": { "@id": "https://coderabhi.in/#person" }
+      }
+    ]
+  }
+  </script>
+
 </head>
 
 <body>
@@ -479,6 +524,11 @@
           </a>
 
         </div>
+
+        <p class="sec-note reveal">Why layout-preserving translation is a harder problem than it looks, and what
+          I built for it: <a href="aitranslate.html">the AITranslate write-up</a>. The product itself is at
+          <a href="https://aitranslate.in" target="_blank" rel="noopener">aitranslate.in</a>.
+        </p>
       </div>
     </section>
 

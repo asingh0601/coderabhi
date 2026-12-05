@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AITranslate — translating a document without wrecking its layout · Abhishek Singh</title>
+  <meta name="description"
+    content="AITranslate reads text out of scans and photographs, translates it, and puts it back so the page still looks like the original. Why that is harder than it sounds, and what I built.">
+  <meta name="author" content="Abhishek Singh">
+  <meta name="theme-color" content="#0b0e14">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AITranslate — translating a document without wrecking its layout">
+  <meta property="og:description"
+    content="Translation changes the length of every sentence. A layout does not stretch to meet it. That gap is the whole problem.">
+  <meta property="og:url" content="https://coderabhi.in/aitranslate.html">
+  <meta property="og:image" content="https://coderabhi.in/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://coderabhi.in/assets/og-image.jpg">
+
+  <link rel="canonical" href="https://coderabhi.in/aitranslate.html">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
+    rel="stylesheet">
+
+  <script>
+    document.documentElement.className += ' js';
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://aitranslate.in/#app",
+    "name": "AITranslate",
+    "url": "https://aitranslate.in",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Translates documents and images while keeping the original layout intact.",
+    "author": {
+      "@type": "Person",
+      "@id": "https://coderabhi.in/#person",
+      "name": "Abhishek Singh",
+      "url": "https://coderabhi.in/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site" id="siteHeader">
+    <div class="container head-inner">
+      <a href="index.html" class="brand"><img class="logo" src="assets/logo-mark.svg" width="34" height="24"
+          alt="coderabhi logo"> <span class="bname">code<i>rabhi</i></span></a>
+      <div class="head-right">
+        <nav class="menu" id="menu">
+          <a href="index.html#about">About</a>
+          <a href="index.html#skills">Skills</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#opensource">Open source</a>
+          <a href="articles/index.html">Articles</a>
+          <a class="ghost" href="index.html#contact">Get in touch</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article data-topic="ai">
+      <div class="container post-hero" id="top">
+        <div class="post-meta reveal">
+          <span>Project</span>
+          <span class="dot"></span>
+          <span>Live, with paying customers</span>
+          <span class="dot"></span>
+          <span>Built solo</span>
+        </div>
+
+        <h1 class="reveal">Translating a document without wrecking its layout</h1>
+
+        <p class="post-standfirst reveal">
+          <a href="https://aitranslate.in" target="_blank" rel="noopener">AITranslate</a> reads the text out of a
+          scan or a photograph, translates it, and puts it back so the page still looks like the page. Every one
+          of those three steps is a fight with the one before it.</p>
+      </div>
+
+      <div class="container">
+        <nav class="toc reveal" aria-label="Contents">
+          <h2 data-count="5 sections">Contents</h2>
+          <ol>
+            <li><a href="#problem">Why this is harder than it sounds</a></li>
+            <li><a href="#reading">A scan has no structure, only pixels</a></li>
+            <li><a href="#length">Translation changes the length of everything</a></li>
+            <li><a href="#back">Putting the words back</a></li>
+            <li><a href="#what">What it does today</a></li>
+          </ol>
+        </nav>
+
+        <div class="post-body">
+
+          <h2 id="problem">Why this is harder than it sounds</h2>
+
+          <p>Machine translation has been a solved-looking problem for years. Paste a paragraph in, get a good
+            paragraph out. So the obvious assumption is that translating a document is the same thing with more
+            paragraphs.</p>
+
+          <p>It is not, and the reason is simple enough to state in one sentence: <strong>a translation engine
+            returns text, and a document is not text.</strong> A document is text that has been placed —
+            in columns, in table cells, inside a box of a fixed width, next to a photograph, under a heading that
+            was sized to fit. Hand that document to a translator and you get the words back with every one of
+            those placements thrown away.</p>
+
+          <p>Most tools solve this by giving up on the layout. You upload a contract and get back a wall of
+            plain text, or a PDF where the formatting has been approximated into something that is legible but
+            is not the document any more. That is fine if you only need the gist. It is not fine if the thing
+            you are translating is a certificate, a form, a lease or a medical record — where the layout is part
+            of what makes it the document, and where somebody on the other end has to accept it.</p>
+
+          <blockquote>
+            The test is not whether the translation reads well. It is whether the person receiving it can tell
+            it was translated at all.
+          </blockquote>
+
+          <h2 id="reading">A scan has no structure, only pixels</h2>
+
+          <p>When the input is a digital file with real text in it, you at least know where the words are. Half
+            the time the input is a photograph taken on a phone, at an angle, of a document that was printed in
+            1998 and has been folded twice.</p>
+
+          <p>Optical character recognition will give you the words back. What it will not reliably give you is
+            the <em>structure</em>, and the structure is what you need:</p>
+
+          <ul>
+            <li><strong>Reading order is not visual order.</strong> Two columns on a page are read down and then
+              down again, not left to right across the gutter. Get this wrong and the translation is a fluent,
+              grammatical, completely scrambled document.</li>
+            <li><strong>A table is not a paragraph.</strong> Cells have to stay cells, and a cell's text has to
+              be translated knowing it is a cell, because a header of one word and a sentence of twenty are
+              translated differently.</li>
+            <li><strong>Some things must not be translated.</strong> Names, reference numbers, signatures,
+              stamps, the issuing authority's own title. A translation engine will happily render all of them
+              into the target language, which in a legal document is worse than leaving them alone.</li>
+            <li><strong>The page is rarely straight.</strong> Skew, shadow, a thumb in the corner. Everything
+              downstream inherits whatever the first step decided.</li>
+          </ul>
+
+          <h2 id="length">Translation changes the length of everything</h2>
+
+          <p>This is the part that surprises people, and it is the reason layout-preserving translation is a real
+            engineering problem rather than a wiring exercise.</p>
+
+          <p>The same sentence is a different length in every language. Translate from English and the text
+            typically grows going into German, Spanish or French, and shrinks going into Chinese or Korean.
+            Individual strings swing much harder than the average: a one-word button label can triple.</p>
+
+          <p>A layout does not stretch to meet it. The box that held the English is still exactly as wide as it
+            was, the table cell is still the same cell, and the heading still has to fit on one line or the page
+            below it moves. So for every block of text you have a constraint the translation engine knows
+            nothing about, and something has to give — the font size, the line breaks, the box, or the
+            translation itself.</p>
+
+          <div class="callout">
+            <b>The real decision</b>
+            Every one of those is a compromise, and which one you take depends on what the document is for. A
+            marketing page can reflow. A government form cannot. Most of the judgement in a product like this
+            is in choosing, per block, which thing is allowed to move.
+          </div>
+
+          <h2 id="back">Putting the words back</h2>
+
+          <p>The last step is the one nobody budgets for. You now have the original page, a set of regions, and
+            a translated string for each region, and you have to produce something that looks like the document
+            somebody handed you.</p>
+
+          <p>That means covering the original text without covering anything else on the page, matching the
+            typeface closely enough that the eye does not catch it, holding alignment and spacing, and keeping
+            whatever was never text in the first place — the logo, the seal, the photograph, the handwritten
+            signature — exactly where it was.</p>
+
+          <p>Done well, nobody notices it happened. That is the entire bar, and it is a strange bar to build
+            against: the better the work, the less there is to see.</p>
+
+          <h2 id="what">What it does today</h2>
+
+          <p><a href="https://aitranslate.in" target="_blank" rel="noopener">AITranslate</a> is live, has paying
+            customers, and I built and launched it on my own. In plain terms, what it does is:</p>
+
+          <ul>
+            <li>Takes documents and images, including scans and photographs.</li>
+            <li>Reads the text out of them.</li>
+            <li>Translates it.</li>
+            <li>Puts the new text back in place, so the result still looks like the original rather than like a
+              transcript of it.</li>
+          </ul>
+
+          <p>It is the side of my work that is mine end to end — the engineering, the product decisions and the
+            customers — and it is where most of what I have learned about shipping AI into something people pay
+            for actually came from. Some of that ended up in
+            <a href="articles/ai-token-budget.html">what it costs to run an AI product</a> and in
+            <a href="articles/agentic-ai-development.html">the piece on agentic AI</a>.</p>
+
+          <div class="callout good">
+            <b>See it</b>
+            The product is at <a href="https://aitranslate.in" target="_blank" rel="noopener">aitranslate.in</a>.
+            Upload something with a layout worth keeping and see whether you can tell.
+          </div>
+
+          <p style="margin-top:34px"><a class="back-link" href="index.html#projects">← Back to projects</a></p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a class="foot-logo" href="index.html">
+        <img src="assets/logo-mark.svg" width="46" height="33" alt="">
+        <span>code<i>rabhi</i></span>
+      </a>
+    </div>
+    <div class="container foot-inner">
+      <span>© <span id="year">2026</span> Abhishek Singh · coderabhi.in</span>
+      <div class="foot-links">
+        <a href="index.html">Home</a>
+        <a href="articles/index.html">Articles</a>
+        <a href="index.html#opensource">Open source</a>
+        <a href="https://github.com/asingh0601" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://aitranslate.in" target="_blank" rel="noopener">AITranslate</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="page.js"></script>
+  <script src="articles/post.js"></script>
+  <script src="enhance.js"></script>
+</body>
+
+</html>

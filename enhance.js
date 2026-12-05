@@ -130,6 +130,7 @@
       { label: 'Microfrontends: when splitting the UI is worth it', href: 'articles/microfrontends.html', kind: 'Post' },
       { label: 'Docker, Kubernetes and Azure without the cargo cult', href: 'articles/cloud-azure-kubernetes-docker.html', kind: 'Post' },
       { label: 'Observability and reliability: knowing before your users do', href: 'articles/observability-reliability.html', kind: 'Post' },
+      { label: 'AITranslate \u2014 how it works', href: 'aitranslate.html', kind: 'Page' },
       { label: 'Forge Pilot', href: 'forge-pilot.html', kind: 'Page' },
       { label: 'ng-typed-routes', href: 'ng-typed-routes.html', kind: 'Page' },
       { label: 'ngx-circle-chart', href: 'ngx-circle-chart.html', kind: 'Page' },

@@ -108,6 +108,7 @@
   var PAGES = {
     blog: 'articles/index.html',
     articles: 'articles/index.html',
+    'aitranslate-page': 'aitranslate.html',
     'forge-pilot': 'forge-pilot.html',
     'ng-typed-routes': 'ng-typed-routes.html',
     'ngx-circle-chart': 'ngx-circle-chart.html',
