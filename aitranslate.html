@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AITranslate — translating a document without wrecking its layout · Abhishek Singh</title>
   <meta name="description"
-    content="AITranslate reads text out of scans and photographs, translates it, and puts it back so the page still looks like the original. Why that is harder than it sounds, and what I built.">
+    content="AITranslate translates text, images and PDFs across 132 languages and re-renders the result in place, fonts and background intact. Why that is hard, what the API does, and what it costs to run.">
   <meta name="author" content="Abhishek Singh">
   <meta name="theme-color" content="#0b0e14">
 
@@ -42,10 +42,26 @@
     "@type": "SoftwareApplication",
     "@id": "https://aitranslate.in/#app",
     "name": "AITranslate",
+    "alternateName": "AI Translate",
     "url": "https://aitranslate.in",
     "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Translation",
     "operatingSystem": "Web",
-    "description": "Translates documents and images while keeping the original layout intact.",
+    "description": "Translates text, images and PDFs across 132 languages with OCR, re-rendering the translated text in place so fonts, colours and layout are preserved. REST API with credit metering.",
+    "featureList": [
+      "Image and PDF translation with layout preserved",
+      "OCR with structured output and bounding boxes",
+      "Automatic language detection with confidence scores",
+      "Text erasure with background inpainting",
+      "REST API with credit metering and async callbacks"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "5.00",
+      "priceCurrency": "USD",
+      "description": "Subscription plans from $5; one-time $10 for API access.",
+      "url": "https://aitranslate.in/pricing"
+    },
     "author": {
       "@type": "Person",
       "@id": "https://coderabhi.in/#person",
@@ -83,26 +99,28 @@
           <span class="dot"></span>
           <span>Live, with paying customers</span>
           <span class="dot"></span>
-          <span>Built solo</span>
+          <span>Built and run solo</span>
         </div>
 
         <h1 class="reveal">Translating a document without wrecking its layout</h1>
 
         <p class="post-standfirst reveal">
           <a href="https://aitranslate.in" target="_blank" rel="noopener">AITranslate</a> reads the text out of a
-          scan or a photograph, translates it, and puts it back so the page still looks like the page. Every one
-          of those three steps is a fight with the one before it.</p>
+          scan or a photograph, translates it across 132 languages, and puts it back so the page still looks like
+          the page. Every one of those three steps is a fight with the one before it.</p>
       </div>
 
       <div class="container">
         <nav class="toc reveal" aria-label="Contents">
-          <h2 data-count="5 sections">Contents</h2>
+          <h2 data-count="7 sections">Contents</h2>
           <ol>
             <li><a href="#problem">Why this is harder than it sounds</a></li>
             <li><a href="#reading">A scan has no structure, only pixels</a></li>
             <li><a href="#length">Translation changes the length of everything</a></li>
             <li><a href="#back">Putting the words back</a></li>
-            <li><a href="#what">What it does today</a></li>
+            <li><a href="#what">What it does</a></li>
+            <li><a href="#api">The API</a></li>
+            <li><a href="#economics">What the price list says about the engineering</a></li>
           </ol>
         </nav>
 
@@ -115,16 +133,16 @@
             paragraphs.</p>
 
           <p>It is not, and the reason is simple enough to state in one sentence: <strong>a translation engine
-            returns text, and a document is not text.</strong> A document is text that has been placed —
-            in columns, in table cells, inside a box of a fixed width, next to a photograph, under a heading that
+            returns text, and a document is not text.</strong> A document is text that has been placed — in
+            columns, in table cells, inside a box of a fixed width, next to a photograph, under a heading that
             was sized to fit. Hand that document to a translator and you get the words back with every one of
             those placements thrown away.</p>
 
-          <p>Most tools solve this by giving up on the layout. You upload a contract and get back a wall of
-            plain text, or a PDF where the formatting has been approximated into something that is legible but
-            is not the document any more. That is fine if you only need the gist. It is not fine if the thing
-            you are translating is a certificate, a form, a lease or a medical record — where the layout is part
-            of what makes it the document, and where somebody on the other end has to accept it.</p>
+          <p>Most tools solve this by giving up on the layout. You upload a contract and get back a wall of plain
+            text, or a PDF where the formatting has been approximated into something legible that is not the
+            document any more. That is fine if you only need the gist. It is not fine if the thing you are
+            translating is a certificate, a form, a lease or a medical record — where the layout is part of what
+            makes it the document, and where somebody on the other end has to accept it.</p>
 
           <blockquote>
             The test is not whether the translation reads well. It is whether the person receiving it can tell
@@ -134,24 +152,41 @@
           <h2 id="reading">A scan has no structure, only pixels</h2>
 
           <p>When the input is a digital file with real text in it, you at least know where the words are. Half
-            the time the input is a photograph taken on a phone, at an angle, of a document that was printed in
-            1998 and has been folded twice.</p>
+            the time the input is a photograph taken on a phone, at an angle, of a document printed in 1998 that
+            has been folded twice.</p>
 
-          <p>Optical character recognition will give you the words back. What it will not reliably give you is
-            the <em>structure</em>, and the structure is what you need:</p>
+          <p>Optical character recognition gives you the words back. What it does not hand you is the
+            <em>structure</em>, and the structure is what you need. So the OCR step returns more than a string:
+            each detected block comes back with its polygon on the page and a confidence score, which is what
+            makes everything downstream possible.</p>
+
+          <pre><code><span class="c">// what a page looks like before anything is translated</span>
+{
+  <span class="s">"detectedLanguage"</span>: <span class="s">"en"</span>,
+  <span class="s">"pages"</span>: [{
+    <span class="s">"ocrData"</span>: [{
+      <span class="s">"text"</span>:       <span class="s">"Invoice"</span>,
+      <span class="s">"vertices"</span>:   [[20,30],[220,30],[220,80],[20,80]],
+      <span class="s">"confidence"</span>: <span class="s">0.9</span>
+    }]
+  }]
+}</code></pre>
+
+          <p>Those four corners are the whole game. Without them you have a translation; with them you have
+            somewhere to put it. The problems they have to survive:</p>
 
           <ul>
-            <li><strong>Reading order is not visual order.</strong> Two columns on a page are read down and then
-              down again, not left to right across the gutter. Get this wrong and the translation is a fluent,
-              grammatical, completely scrambled document.</li>
-            <li><strong>A table is not a paragraph.</strong> Cells have to stay cells, and a cell's text has to
-              be translated knowing it is a cell, because a header of one word and a sentence of twenty are
-              translated differently.</li>
-            <li><strong>Some things must not be translated.</strong> Names, reference numbers, signatures,
-              stamps, the issuing authority's own title. A translation engine will happily render all of them
-              into the target language, which in a legal document is worse than leaving them alone.</li>
-            <li><strong>The page is rarely straight.</strong> Skew, shadow, a thumb in the corner. Everything
-              downstream inherits whatever the first step decided.</li>
+            <li><strong>Reading order is not visual order.</strong> Two columns are read down and then down
+              again, not left to right across the gutter. Get this wrong and the output is fluent, grammatical
+              and completely scrambled.</li>
+            <li><strong>A table is not a paragraph.</strong> Cells stay cells, and a cell's text is translated
+              knowing it is a cell — a one-word header and a twenty-word sentence are not translated the same
+              way.</li>
+            <li><strong>Some things must not be translated.</strong> Logos, seals, stamps, signatures. These are
+              skipped by default rather than by exception, because rendering a notary's seal into Hindi is worse
+              than leaving the page alone.</li>
+            <li><strong>Confidence has to travel with the text.</strong> A block read at 0.42 and a block read at
+              0.98 should not be treated identically by anything downstream.</li>
           </ul>
 
           <h2 id="length">Translation changes the length of everything</h2>
@@ -159,61 +194,201 @@
           <p>This is the part that surprises people, and it is the reason layout-preserving translation is a real
             engineering problem rather than a wiring exercise.</p>
 
-          <p>The same sentence is a different length in every language. Translate from English and the text
-            typically grows going into German, Spanish or French, and shrinks going into Chinese or Korean.
-            Individual strings swing much harder than the average: a one-word button label can triple.</p>
+          <p>The same sentence is a different length in every language. Going out of English, text typically
+            grows into German, Spanish or French and shrinks into Chinese, Japanese or Korean. Individual strings
+            swing much harder than the average: a one-word button label can triple.</p>
 
           <p>A layout does not stretch to meet it. The box that held the English is still exactly as wide as it
             was, the table cell is still the same cell, and the heading still has to fit on one line or the page
-            below it moves. So for every block of text you have a constraint the translation engine knows
-            nothing about, and something has to give — the font size, the line breaks, the box, or the
-            translation itself.</p>
+            below it moves. For every block you have a constraint the translation engine knows nothing about, and
+            something has to give — the font size, the line breaks, the box, or the translation.</p>
 
           <div class="callout">
             <b>The real decision</b>
             Every one of those is a compromise, and which one you take depends on what the document is for. A
-            marketing page can reflow. A government form cannot. Most of the judgement in a product like this
-            is in choosing, per block, which thing is allowed to move.
+            marketing page can reflow. A government form cannot. Most of the judgement in a product like this is
+            in choosing, per block, which thing is allowed to move — and in giving the person an editor to
+            overrule you when you choose wrong.
           </div>
 
           <h2 id="back">Putting the words back</h2>
 
-          <p>The last step is the one nobody budgets for. You now have the original page, a set of regions, and
-            a translated string for each region, and you have to produce something that looks like the document
+          <p>The last step is the one nobody budgets for. You have the original page, a set of regions, and a
+            translated string for each region, and you have to produce something that looks like the document
             somebody handed you.</p>
 
-          <p>That means covering the original text without covering anything else on the page, matching the
-            typeface closely enough that the eye does not catch it, holding alignment and spacing, and keeping
-            whatever was never text in the first place — the logo, the seal, the photograph, the handwritten
-            signature — exactly where it was.</p>
+          <p>That means erasing the original text without erasing anything else — which is its own problem, since
+            under the words is a background that has to be reconstructed rather than painted over. Then matching
+            the typeface closely enough that the eye does not catch it, holding alignment and spacing, and
+            keeping whatever was never text in the first place exactly where it was.</p>
 
-          <p>Done well, nobody notices it happened. That is the entire bar, and it is a strange bar to build
-            against: the better the work, the less there is to see.</p>
+          <p>The erasure turned out to be useful enough on its own that it is a published endpoint: remove
+            printed or handwritten text from an image, rebuild the background texture underneath, leave the logos
+            alone.</p>
 
-          <h2 id="what">What it does today</h2>
+          <p>Done well, nobody notices any of it happened. That is the entire bar, and it is a strange bar to
+            build against: the better the work, the less there is to see.</p>
+
+          <h2 id="what">What it does</h2>
 
           <p><a href="https://aitranslate.in" target="_blank" rel="noopener">AITranslate</a> is live, has paying
-            customers, and I built and launched it on my own. In plain terms, what it does is:</p>
+            customers, and I built and run it on my own. Five things, each available in the browser and over the
+            API:</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Image &amp; PDF translation</strong></td>
+                <td>Detects the text, translates it, re-renders it in place with fonts, colours and backgrounds
+                  preserved. Scanned and multi-page PDFs included.</td>
+              </tr>
+              <tr>
+                <td><strong>Text translation</strong></td>
+                <td>Plain text or HTML, across 132 languages, with the markup kept intact when asked.</td>
+              </tr>
+              <tr>
+                <td><strong>OCR</strong></td>
+                <td>Plain text, or structured output with polygon vertices and per-block confidence.</td>
+              </tr>
+              <tr>
+                <td><strong>Language detection</strong></td>
+                <td>ISO code plus a confidence score from 0 to 1, so an automated pipeline can decide what to do
+                  about a bad read.</td>
+              </tr>
+              <tr>
+                <td><strong>Text erasure</strong></td>
+                <td>Removes printed or handwritten text and rebuilds the background behind it.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>Results are editable before download: fix the wording, move a block, erase whatever the renderer
+            left behind. That editor exists because the automatic answer is right most of the time and not all of
+            the time, and pretending otherwise is how you lose the customer whose document mattered.</p>
+
+          <h2 id="api">The API</h2>
+
+          <p>Everything the site does, a program can do. Plain JSON over HTTPS, a key and a secret in the body,
+            and a predictable envelope on every response.</p>
+
+          <pre><code><span class="k">curl</span> -X POST https://aitranslate.in/api/translate/text \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{
+    "authentication": { "apiKey": "&lt;KEY&gt;", "apiSecret": "&lt;SECRET&gt;" },
+    "body": { "text": "Hello, world", "sourceLang": "auto", "targetLang": "fr" }
+  }'</span>
+
+<span class="c"># every response carries the same envelope</span>
+{
+  <span class="s">"success"</span>: <span class="k">true</span>,
+  <span class="s">"message"</span>: <span class="s">""</span>,
+  <span class="s">"traceId"</span>: <span class="s">"…"</span>,
+  <span class="s">"body"</span>: { <span class="s">"translatedText"</span>: <span class="s">"Bonjour le monde"</span>, <span class="s">"targetLang"</span>: <span class="s">"fr"</span> },
+  <span class="s">"creditTransaction"</span>: {
+    <span class="s">"previousBalance"</span>: <span class="s">100</span>, <span class="s">"creditsCharged"</span>: <span class="s">2</span>,
+    <span class="s">"postChargeBalance"</span>: <span class="s">98</span>, <span class="s">"validUntil"</span>: <span class="s">"2027-01-31T10:30:00Z"</span>
+  }
+}</code></pre>
+
+          <p>Three decisions in there are worth naming, because they are the ones that make an API usable rather
+            than merely available:</p>
 
           <ul>
-            <li>Takes documents and images, including scans and photographs.</li>
-            <li>Reads the text out of them.</li>
-            <li>Translates it.</li>
-            <li>Puts the new text back in place, so the result still looks like the original rather than like a
-              transcript of it.</li>
+            <li><strong>A trace id on every response, success or failure.</strong> When a customer writes in,
+              they quote one string and the whole request is findable. Without it, support is archaeology.</li>
+            <li><strong>The bill comes back with the work.</strong> Every response says what it cost, what the
+              balance was before, what it is now, and when the credits expire. Nobody has to call a second
+              endpoint to find out what just happened to their account.</li>
+            <li><strong>File work is asynchronous and says so.</strong> A page translation returns a job id
+              immediately and posts the result to a callback URL when it is done; credits are charged on
+              completion, not on submission. Pretending a thirty-second job is a request/response is how you end
+              up with gateway timeouts as a product feature.</li>
           </ul>
 
-          <p>It is the side of my work that is mine end to end — the engineering, the product decisions and the
-            customers — and it is where most of what I have learned about shipping AI into something people pay
-            for actually came from. Some of that ended up in
-            <a href="articles/ai-token-budget.html">what it costs to run an AI product</a> and in
-            <a href="articles/agentic-ai-development.html">the piece on agentic AI</a>.</p>
+          <p>There is also a per-account <strong>glossary</strong> — term overrides applied automatically to
+            every translation into a given language, so a customer's product names and house terminology come out
+            the way they insist on, without them having to post-process anything. The
+            <a href="https://aitranslate.in/api-documentation" target="_blank" rel="noopener">API documentation</a>
+            has an interactive playground for every endpoint.</p>
+
+          <h2 id="economics">What the price list says about the engineering</h2>
+
+          <p>The <a href="https://aitranslate.in/pricing" target="_blank" rel="noopener">pricing page</a> is the
+            most honest architecture diagram on the site, because the credit cost of each call is the shape of
+            the work behind it.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Call</th>
+                <th>Credits</th>
+                <th>What that is paying for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Detect language</td>
+                <td>1 per request</td>
+                <td>One cheap classification.</td>
+              </tr>
+              <tr>
+                <td>Translate text</td>
+                <td>2 per 1,000 characters</td>
+                <td>Translation alone, no page to reason about.</td>
+              </tr>
+              <tr>
+                <td>OCR a page</td>
+                <td>3 per page</td>
+                <td>Reading pixels is dearer than reading text.</td>
+              </tr>
+              <tr>
+                <td>Translate a page</td>
+                <td>5 per page</td>
+                <td>OCR, plus translation, plus putting it back.</td>
+              </tr>
+              <tr>
+                <td>Erase text</td>
+                <td>3 per image</td>
+                <td>Detection plus reconstructing the background.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>The multipliers are where it gets interesting. An editable result costs 2×, translating with a large
+            language model instead of the default engine costs 4× — and <strong>asking for both costs 5×, not
+            8×</strong>. That discount is not generosity, it is the truth about the pipeline: producing an
+            editable result and producing an LLM translation share most of their work, so charging for it twice
+            would be charging for something that only happened once.</p>
 
           <div class="callout good">
-            <b>See it</b>
-            The product is at <a href="https://aitranslate.in" target="_blank" rel="noopener">aitranslate.in</a>.
-            Upload something with a layout worth keeping and see whether you can tell.
+            <b>Why meter at all</b>
+            Because the costs are real and they vary by two orders of magnitude between a language detection and
+            an LLM translation of a forty-page scan. A flat per-document price either prices out the small
+            customer or loses money on the large one. I wrote about the general version of this problem in
+            <a href="articles/ai-token-budget.html">spending less on AI tokens</a>.
           </div>
+
+          <p>Plans start at $5, API access is a one-time $10 for the key and secret, and the credits are the same
+            credits whether you spend them in the browser or over HTTP. There is no separate enterprise tier
+            hidden behind a contact form.</p>
+
+          <div class="callout">
+            <b>See it</b>
+            The product is at <a href="https://aitranslate.in" target="_blank" rel="noopener">aitranslate.in</a>
+            — upload something with a layout worth keeping and see whether you can tell. There is more writing
+            about it on <a href="https://blogs.aitranslate.in" target="_blank" rel="noopener">the AITranslate
+            blog</a>.
+          </div>
+
+          <p>It is the side of my work that is mine end to end — the engineering, the product decisions and the
+            customers — and most of what I know about shipping AI into something people pay for came from it
+            rather than from any job.</p>
 
           <p style="margin-top:34px"><a class="back-link" href="index.html#projects">← Back to projects</a></p>
         </div>
