@@ -251,6 +251,93 @@
             </tbody>
           </table>
         </div>
+        <div class="api-scroll reveal" style="margin-top:18px">
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th colspan="3">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>goToPreviousMonth() / goToNextMonth()</td>
+                <td colspan="3">Step the visible month, from your own buttons rather than the built-in ones.</td>
+              </tr>
+              <tr>
+                <td>goToMonth(offset)</td>
+                <td colspan="3">Step by <code>offset</code> months, forwards or back.</td>
+              </tr>
+              <tr>
+                <td>showMonthOf(date)</td>
+                <td colspan="3">Jump to the month containing <code>date</code> — a <code>Date</code>, a timestamp or
+                  a <code>YYYY-MM-DD</code> string. What you call after loading a booking from the server.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="api-scroll reveal" style="margin-top:18px">
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>CSS property</th>
+                <th colspan="3">What it controls</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>--mc-accent / --mc-accent-contrast</td>
+                <td colspan="3">The selected day, and the text on it.</td>
+              </tr>
+              <tr>
+                <td>--mc-surface</td>
+                <td colspan="3">The calendar itself.</td>
+              </tr>
+              <tr>
+                <td>--mc-surface-muted</td>
+                <td colspan="3">The weekday header and other quiet bands.</td>
+              </tr>
+              <tr>
+                <td>--mc-border</td>
+                <td colspan="3">Every hairline.</td>
+              </tr>
+              <tr>
+                <td>--mc-text / --mc-text-muted</td>
+                <td colspan="3">Day numbers, and the days outside the visible month.</td>
+              </tr>
+              <tr>
+                <td>--mc-hover</td>
+                <td colspan="3">The day under the pointer.</td>
+              </tr>
+              <tr>
+                <td>--mc-disabled-text</td>
+                <td colspan="3">A day the rules do not allow.</td>
+              </tr>
+              <tr>
+                <td>--mc-radius</td>
+                <td colspan="3">Corner radius of the calendar.</td>
+              </tr>
+              <tr>
+                <td>--mc-cell-size</td>
+                <td colspan="3">Size of one day cell, which is what scales the whole grid.</td>
+              </tr>
+              <tr>
+                <td>--mc-font-family / --mc-font-size</td>
+                <td colspan="3">The component ships no font of its own: set these and load the face yourself.</td>
+              </tr>
+              <tr>
+                <td>--mc-shadow</td>
+                <td colspan="3">The calendar’s own shadow.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="sec-note reveal" style="margin-top:14px">Set them on <code>modern-calendar</code> or any ancestor.
+          Dark values apply on their own under <code>prefers-color-scheme: dark</code>; override the same properties
+          inside your own media query to change them.</p>
+
+
 
         <p class="demo-note reveal">Locale objects and the full type definitions are documented in the
           <a style="color:var(--blue)" href="https://github.com/angx-libs/ngx-modern-calendar" target="_blank"

@@ -461,6 +461,75 @@
             </tbody>
           </table>
         </div>
+        <div class="api-scroll reveal" style="margin-top:18px">
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>CSS property</th>
+                <th colspan="3">What it sets, and its default</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>--admin-shell-bg / -fg</td>
+                <td colspan="3">The page behind the shell, and its text. <code>#f6f7f9</code> / <code>#1b1d22</code></td>
+              </tr>
+              <tr>
+                <td>--admin-shell-surface</td>
+                <td colspan="3">Header, sidebar and footer. <code>#ffffff</code></td>
+              </tr>
+              <tr>
+                <td>--admin-shell-border</td>
+                <td colspan="3"><code>#e3e5ea</code></td>
+              </tr>
+              <tr>
+                <td>--admin-shell-muted</td>
+                <td colspan="3">Secondary text. <code>#6b7280</code></td>
+              </tr>
+              <tr>
+                <td>--admin-shell-hover</td>
+                <td colspan="3"><code>#eef0f4</code></td>
+              </tr>
+              <tr>
+                <td>--admin-shell-accent / -accent-fg / -accent-soft</td>
+                <td colspan="3">The active item, its text, and its background. <code>#2563eb</code> / <code>#ffffff</code> / <code>#e8effd</code></td>
+              </tr>
+              <tr>
+                <td>--admin-shell-badge-bg / -badge-fg</td>
+                <td colspan="3"><code>#e3e5ea</code> / <code>#41454d</code></td>
+              </tr>
+              <tr>
+                <td>--admin-shell-sidebar-width / -rail-width</td>
+                <td colspan="3">Expanded and collapsed. <code>16rem</code> / <code>4.25rem</code></td>
+              </tr>
+              <tr>
+                <td>--admin-shell-header-height</td>
+                <td colspan="3"><code>3.5rem</code></td>
+              </tr>
+              <tr>
+                <td>--admin-shell-radius / -gap / -indent</td>
+                <td colspan="3"><code>0.5rem</code> / <code>0.75rem</code> / <code>1rem</code></td>
+              </tr>
+              <tr>
+                <td>--admin-shell-font</td>
+                <td colspan="3"><code>inherit</code></td>
+              </tr>
+              <tr>
+                <td>--admin-shell-duration</td>
+                <td colspan="3"><code>200ms</code>, and nothing moves at all under <code>prefers-reduced-motion</code></td>
+              </tr>
+              <tr>
+                <td>--admin-shell-z</td>
+                <td colspan="3"><code>50</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="sec-note reveal" style="margin-top:14px">Set them on the shell or any ancestor. There is no theme
+          input and no theme service: a dark mode is the same properties inside your own media query or under your
+          own attribute.</p>
+
 
         <p class="demo-note reveal"><code style="font-family:var(--mono)">openDrawer()</code>,
           <code style="font-family:var(--mono)">closeDrawer()</code>,

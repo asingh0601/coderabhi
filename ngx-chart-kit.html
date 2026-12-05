@@ -446,7 +446,9 @@
                 <td>axisStep</td>
                 <td>number</td>
                 <td>undefined</td>
-                <td>Interval between value-axis ticks. <code>1</code> for a count, which has no half.</td>
+                <td>Interval between value-axis ticks. <code>1</code> for a count, which has no half. A request
+                  rather than a rule: chart.js drops it when the step would crowd the axis, so scale it
+                  with the data.</td>
               </tr>
               <tr>
                 <td>cutout</td>
@@ -528,6 +530,63 @@
           <table class="api-table">
             <thead>
               <tr>
+                <th>Method</th>
+                <th colspan="3">Returns</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>refreshTheme()</td>
+                <td colspan="3">Re-reads the host's CSS and redraws. Only needed if your theme switch is something
+                  the component does not already watch.</td>
+              </tr>
+              <tr>
+                <td>toImage(type?, quality?)</td>
+                <td colspan="3">The chart as a data URL, or <code>null</code> before it has been drawn.</td>
+              </tr>
+              <tr>
+                <td>toCsv()</td>
+                <td colspan="3">The data as CSV, with raw numbers rather than formatted text, because a spreadsheet
+                  cannot add up <code>$1,234</code>. Works on the server too.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-scroll reveal" style="margin-top:18px">
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Content slot</th>
+                <th colspan="3">Shown</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>[chartKitCentre]</td>
+                <td colspan="3">In the hole of a doughnut. Ordinary markup, so it stays selectable and scales with
+                  the page font instead of being drawn into the canvas.</td>
+              </tr>
+              <tr>
+                <td>[chartKitLoading]</td>
+                <td colspan="3">While <code>loading</code> is set.</td>
+              </tr>
+              <tr>
+                <td>[chartKitEmpty]</td>
+                <td colspan="3">When no series has a single value.</td>
+              </tr>
+              <tr>
+                <td>[chartKitError]</td>
+                <td colspan="3">After a draw failed. The table is on the page either way.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-scroll reveal" style="margin-top:18px">
+          <table class="api-table">
+            <thead>
+              <tr>
                 <th>CSS property</th>
                 <th colspan="3">Default</th>
               </tr>
@@ -542,6 +601,11 @@
                 <td colspan="3">Overrides palette slot <em>N</em>, 1-based. Past the end, extends it</td>
               </tr>
               <tr>
+                <td>--chart-kit-series-&lt;key&gt;</td>
+                <td colspan="3">The colour for the series carrying that <code>key</code>, so one service keeps its
+                  colour across every chart on the page</td>
+              </tr>
+              <tr>
                 <td>--chart-kit-text</td>
                 <td colspan="3">The host's inherited <code>color</code></td>
               </tr>
@@ -551,7 +615,7 @@
               </tr>
               <tr>
                 <td>--chart-kit-grid</td>
-                <td colspan="3">Text at 14% opacity</td>
+                <td colspan="3">Text at 9% opacity</td>
               </tr>
               <tr>
                 <td>--chart-kit-surface</td>
@@ -564,6 +628,10 @@
               <tr>
                 <td>--chart-kit-font</td>
                 <td colspan="3">The host's inherited <code>font-family</code></td>
+              </tr>
+              <tr>
+                <td>--chart-kit-font-size</td>
+                <td colspan="3"><code>11px</code> — tick and legend text, deliberately below body text</td>
               </tr>
             </tbody>
           </table>

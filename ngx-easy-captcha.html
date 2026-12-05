@@ -271,6 +271,13 @@
                 <td>—</td>
                 <td>Re-runs the challenge — e.g. after a failed submit.</td>
               </tr>
+              <tr>
+                <td>errors$</td>
+                <td>Observable&lt;ICaptchaError&gt;</td>
+                <td>—</td>
+                <td>Non-fatal provider problems as <code>{ code, message }</code>. The token stream never errors, so
+                  one failed challenge cannot take the service down with it — watch this instead.</td>
+              </tr>
             </tbody>
           </table>
         </div>

@@ -306,6 +306,143 @@ ng-typed-routes check</pre>
       </div>
     </section>
 
+    <!-- API -->
+    <section id="api">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker">API</span>
+          <h2>What you import, and what the CLI takes</h2>
+          <p>The generated file gives you the route tree. These are the pieces that read it.</p>
+        </div>
+
+        <div class="api-scroll reveal">
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Export</th>
+                <th>What it is</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>TypedLinkDirective</code></td>
+                <td><code>[typedLink]</code> with <code>[params]</code> and <code>[query]</code>. A host directive
+                  over <code>RouterLink</code>, so everything that already works with a router link still does.</td>
+              </tr>
+              <tr>
+                <td><code>TypedRouter</code></td>
+                <td><code>navigate()</code>, <code>url()</code>, <code>urlTree()</code> and
+                  <code>isActive()</code>, each typed against the route you pass.</td>
+              </tr>
+              <tr>
+                <td><code>injectParams(route)</code></td>
+                <td>A signal per path parameter: <code>{ [param]: Signal&lt;string&gt; }</code>.</td>
+              </tr>
+              <tr>
+                <td><code>injectQuery(route)</code></td>
+                <td>A signal per declared query parameter, parsed to its declared type —
+                  <code>{ [key]: Signal&lt;T | undefined&gt; }</code>.</td>
+              </tr>
+              <tr>
+                <td><code>injectData(route)</code></td>
+                <td><code>Signal&lt;Data&gt;</code> for the route and everything it inherits from its ancestors.</td>
+              </tr>
+              <tr>
+                <td><code>defineRoutes()</code>, <code>typedRoutes()</code></td>
+                <td>Zero-codegen mode, for a project that would rather not run a generator at all.</td>
+              </tr>
+              <tr>
+                <td><code>route()</code>, <code>meta()</code></td>
+                <td>Used by the generated file. You do not normally write these by hand.</td>
+              </tr>
+              <tr>
+                <td><code>TypedRoute&lt;{ query; data; name }&gt;</code></td>
+                <td>Type-only declaration, applied to a route with <code>satisfies</code>.</td>
+              </tr>
+              <tr>
+                <td><code>RouteDef</code>, <code>AnyRoute</code>, <code>ParamsOf</code>, <code>QueryOf</code>,
+                  <code>DataOf</code>, <code>PathParams</code>, <code>ParamName</code></td>
+                <td>Types, for writing helpers of your own over the generated tree.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-scroll reveal" style="margin-top:18px">
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Declared on a route</th>
+                <th>Effect</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>query</code></td>
+                <td>Types <code>[query]</code>, <code>navigate({ query })</code> and <code>injectQuery()</code>.
+                  <code>number</code>, <code>boolean</code>, <code>string[]</code> and <code>number[]</code> are
+                  parsed, not just typed.</td>
+              </tr>
+              <tr>
+                <td><code>data</code></td>
+                <td>The type <code>injectData()</code> returns for this route.</td>
+              </tr>
+              <tr>
+                <td><code>name</code></td>
+                <td>The property name in the generated tree —
+                  <code>routes.users.detail</code> rather than <code>routes.users.$id</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-scroll reveal" style="margin-top:18px">
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>CLI option</th>
+                <th>Default</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>-r, --routes &lt;file&gt;</code></td>
+                <td><code>src/app/app.routes.ts</code></td>
+              </tr>
+              <tr>
+                <td><code>-o, --out &lt;file&gt;</code></td>
+                <td><code>routes.gen.ts</code>, beside the routes file</td>
+              </tr>
+              <tr>
+                <td><code>-p, --tsconfig &lt;file&gt;</code></td>
+                <td>The nearest <code>tsconfig.app.json</code>, else <code>tsconfig.json</code></td>
+              </tr>
+              <tr>
+                <td><code>-e, --export &lt;name&gt;</code></td>
+                <td>Auto-detected: the <code>Routes</code>-typed export</td>
+              </tr>
+              <tr>
+                <td><code>--name &lt;name&gt;</code></td>
+                <td><code>routes</code> — the generated constant's name</td>
+              </tr>
+              <tr>
+                <td><code>--import-from &lt;module&gt;</code></td>
+                <td><code>@angx/ng-typed-routes</code></td>
+              </tr>
+              <tr>
+                <td><code>--stdout</code></td>
+                <td>Print instead of writing — what the CI check reads</td>
+              </tr>
+              <tr>
+                <td><code>-q, --quiet</code></td>
+                <td>Errors only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- HONEST BIT -->
     <section id="gaps">
       <div class="container">
