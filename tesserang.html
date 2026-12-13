@@ -14,11 +14,11 @@
   <meta property="og:title" content="TesseraNG — Angular UI suite">
   <meta property="og:description" content="260+ standalone Angular components with one set of design tokens, light and dark. Built to be read by AI coding agents too.">
   <meta property="og:url" content="https://coderabhi.in/tesserang.html">
-  <meta property="og:image" content="https://coderabhi.in/assets/og-image.png">
+  <meta property="og:image" content="https://tesserang.dev/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@only_abhishek">
   <meta name="twitter:creator" content="@only_abhishek">
-  <meta name="twitter:image" content="https://coderabhi.in/assets/og-image.png">
+  <meta name="twitter:image" content="https://tesserang.dev/og-image.png">
 
   <link rel="canonical" href="https://coderabhi.in/tesserang.html">
   <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -66,15 +66,21 @@
         app shell, written from scratch.</p>
 
       <div class="pkg-badges reveal">
-        <span class="ok">1.0.0</span>
+        <span class="ok live-stat" data-npm-version="tesserang" hidden>1.0.0</span>
         <span>MIT</span>
         <span>Angular 20 · 21 · 22</span>
         <span>Signals · OnPush</span>
-        <span>Coming soon on npm</span>
+        <span class="live-stat" data-npm="tesserang" hidden></span>
       </div>
 
       <div class="btn-row reveal">
         <a class="btn primary" href="#demo">See it running</a>
+        <a class="btn" href="https://www.npmjs.com/package/tesserang" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M0 8h24v8H12v-6H8v6H0V8zm2 2v4h2v-4H2zm12 0v4h2v-4h-2zm4 0v4h4v-4h-4z" />
+          </svg>
+          npm
+        </a>
         <a class="btn" href="https://tesserang.dev" target="_blank" rel="noopener">Documentation</a>
         <a class="btn" href="https://tesserang.com" target="_blank" rel="noopener">tesserang.com</a>
       </div>
@@ -86,7 +92,7 @@
         <div class="sec-head reveal">
           <span class="kicker">Live demo</span>
           <h2>A grid, a form, a theme switch</h2>
-          <p>This is the real library, built into a small app and embedded below. Sort and filter the grid, submit the
+          <p>This is the published package, built into a small app and embedded below. Sort and filter the grid, submit the
             empty form to see validation, and flip between light and dark at the top.</p>
         </div>
 
@@ -99,8 +105,7 @@
           </div>
           <iframe src="demo/tesserang/index.html" title="Live demo of TesseraNG" loading="lazy"></iframe>
         </div>
-        <p class="demo-note reveal">The package is built from its own source for now, because 1.0.0 is not on npm
-          yet. The full component catalogue, with a playground, is on
+        <p class="demo-note reveal">The full component catalogue, with a playground, is on
           <a style="color:var(--blue)" href="https://tesserang.dev" target="_blank" rel="noopener">tesserang.dev</a>.
         </p>
       </div>
@@ -118,8 +123,9 @@
           <div class="reveal">
             <div class="code-block" style="margin-bottom:16px">
               <div class="cb-bar">install</div>
-              <pre><span class="c"># tesserang 1.0.0 is coming soon to npm.</span>
-<span class="c"># The install command goes here once it is published.</span></pre>
+              <pre><span class="g">npm</span> i tesserang
+<span class="c"># or let the schematic do the setup</span>
+<span class="g">ng</span> add tesserang</pre>
             </div>
 
             <div class="code-block" style="margin-bottom:16px">
@@ -302,7 +308,13 @@
             <p>The <strong><code style="color:var(--blue)">ng add</code> schematic</strong> installs the package, adds
               the stylesheet to <code style="color:var(--blue)">angular.json</code> and registers
               <code style="color:var(--blue)">provideTesserang()</code>. Running it twice changes nothing.</p>
-            <p>Both arrive with the npm release.</p>
+            <div class="code-block" style="margin-top:14px">
+              <div class="cb-bar">MCP client config</div>
+              <pre>{ "mcpServers": { "tesserang": {
+  "command": "npx",
+  "args": ["-y", "tesserang", "mcp"]
+} } }</pre>
+            </div>
           </div>
         </div>
       </div>
@@ -312,9 +324,15 @@
       <div class="container">
         <div class="contact reveal">
           <h2>Free to use, MIT licensed</h2>
-          <p>Independent and written from scratch: no source from any other UI library. 1.0.0 is coming soon to npm.</p>
+          <p>Independent and written from scratch: no source from any other UI library. 1.0.0 is on npm.</p>
           <div class="btn-row">
-            <a class="btn primary" href="https://tesserang.dev" target="_blank" rel="noopener">Read the docs</a>
+            <a class="btn primary" href="https://www.npmjs.com/package/tesserang" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M0 8h24v8H12v-6H8v6H0V8zm2 2v4h2v-4H2zm12 0v4h2v-4h-2zm4 0v4h4v-4h-4z" />
+          </svg>
+              Install from npm
+            </a>
+            <a class="btn" href="https://tesserang.dev" target="_blank" rel="noopener">Read the docs</a>
             <a class="btn" href="https://tesserang.com" target="_blank" rel="noopener">tesserang.com</a>
             <a class="btn" href="tesserang-icons.html">tesserang-icons</a>
           </div>
@@ -337,6 +355,7 @@
       <div class="foot-links">
         <a href="index.html">Home</a>
         <a href="index.html#opensource">Open source</a>
+        <a href="https://www.npmjs.com/package/tesserang" target="_blank" rel="noopener">npm</a>
         <a href="https://tesserang.dev" target="_blank" rel="noopener">Docs</a>
         <a href="https://tesserang.com" target="_blank" rel="noopener">tesserang.com</a>
         <a href="articles/index.html">Articles</a>
