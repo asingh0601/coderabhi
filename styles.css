@@ -5230,3 +5230,92 @@ nav.menu a.ghost.here::after {
     display: none;
   }
 }
+
+/* ---------- HERO PRODUCT BUTTONS (AITranslate, TesseraNG) ---------- */
+.btn.product {
+  padding: 13px 20px;
+  font-weight: 700;
+}
+
+.btn.product::after {
+  content: "\2197";
+  font-weight: 500;
+  opacity: .7;
+  transition: transform .18s, opacity .18s;
+}
+
+.btn.product:hover::after {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+
+.btn.product img {
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 7px;
+  background: #fff;
+  flex: none;
+}
+
+.btn.primary.product {
+  background: rgba(108, 155, 255, .18);
+  border-color: var(--blue);
+  color: var(--text);
+}
+
+.btn.primary.product:hover {
+  background: rgba(108, 155, 255, .28);
+  border-color: var(--blue-soft);
+}
+
+.btn.product.alt {
+  border-color: rgba(108, 155, 255, .5);
+  background: rgba(108, 155, 255, .1);
+  color: var(--text);
+}
+
+.btn.product.alt:hover {
+  border-color: var(--blue);
+  background: rgba(108, 155, 255, .18);
+}
+
+/* TesseraNG's own wordmark, on a white tile like the AITranslate mark */
+.btn.product.wordmark {
+  padding: 9px 14px;
+  background: #fff;
+  border-color: #fff;
+}
+
+.btn.product.wordmark img {
+  width: auto;
+  height: 23px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.btn.product.wordmark::after {
+  color: #0f2a3a;
+}
+
+.btn.product.wordmark:hover {
+  background: #f1f7fb;
+  border-color: #f1f7fb;
+}
+
+/* Product logo on a white tile, above a package page title */
+.brand-tile {
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin-bottom: 18px;
+}
+
+.brand-tile img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
