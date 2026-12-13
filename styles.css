@@ -1271,7 +1271,8 @@ h1 .hl {
   font-size: 16px;
 }
 
-.contact .btn-row {
+.contact .btn-row,
+.contact .link-row {
   justify-content: center;
 }
 
@@ -5190,4 +5191,42 @@ nav.menu a.ghost.here::after {
 
 .d-head-warn {
   fill: var(--amber);
+}
+
+/* ---------- HERO / CONTACT LINK ROW: icon buttons + support pills ---------- */
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.btn.icon {
+  padding: 11px;
+  justify-content: center;
+}
+
+.btn.icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn.sm {
+  padding: 8px 13px;
+  font-size: 12.5px;
+  gap: 7px;
+}
+
+.link-sep {
+  width: 1px;
+  height: 22px;
+  background: var(--line-2);
+  margin: 0 4px;
+}
+
+@media (max-width: 480px) {
+  .link-sep {
+    display: none;
+  }
 }
