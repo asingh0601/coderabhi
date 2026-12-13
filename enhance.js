@@ -137,7 +137,9 @@
       { label: 'ngx-modern-calendar', href: 'ngx-modern-calendar.html', kind: 'Page' },
       { label: 'ngx-easy-captcha', href: 'ngx-easy-captcha.html', kind: 'Page' },
       { label: 'ngx-chart-kit', href: 'ngx-chart-kit.html', kind: 'Page' },
-      { label: 'ngx-admin-shell', href: 'ngx-admin-shell.html', kind: 'Page' }
+      { label: 'ngx-admin-shell', href: 'ngx-admin-shell.html', kind: 'Page' },
+      { label: 'TesseraNG', href: 'tesserang.html', kind: 'Page' },
+      { label: 'tesserang-icons', href: 'tesserang-icons.html', kind: 'Page' }
     ].forEach(function (p) {
       if (p.href !== here) items.push(p);
     });
@@ -147,7 +149,9 @@
       { label: 'npm packages', href: 'https://www.npmjs.com/~onlyabhishek' },
       { label: 'VS Code Marketplace', href: 'https://marketplace.visualstudio.com/publishers/er-abhishek' },
       { label: 'AITranslate', href: 'https://aitranslate.in' },
-      { label: 'Buy me a coffee', href: 'https://buymeacoffee.com/er.abhishek' }
+      { label: 'X (Twitter)', href: 'https://x.com/only_abhishek' },
+      { label: 'Patreon', href: 'https://patreon.com/coderabhi' },
+      { label: 'Buy me a coffee', href: 'https://buymeacoffee.com/coderabhi' }
     ].forEach(function (l) {
       items.push({ label: l.label, href: l.href, kind: 'Open', external: true });
     });

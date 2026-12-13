@@ -318,6 +318,16 @@ nav.menu a.ghost:hover {
   border-color: var(--amber);
 }
 
+.btn.patreon {
+  border-color: rgba(247, 118, 142, .42);
+  color: #f7768e;
+  background: rgba(247, 118, 142, .08);
+}
+
+.btn.patreon:hover {
+  border-color: #f7768e;
+}
+
 /* ---------- SECTIONS ---------- */
 section {
   padding-top: 70px;

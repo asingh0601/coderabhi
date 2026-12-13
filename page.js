@@ -40,7 +40,7 @@
     var file = path.split('/').pop();
     var section = /\/articles\//.test(path)
       ? 'articles'
-      : /^(forge-pilot|ng-typed-routes|ngx-[a-z-]+)\.html$/.test(file)
+      : /^(forge-pilot|ng-typed-routes|ngx-[a-z-]+|tesserang(?:-icons)?)\.html$/.test(file)
         ? 'opensource'
         : null;
     if (!section) return;

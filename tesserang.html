@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TesseraNG — Angular UI suite · Abhishek Singh</title>
+  <meta name="description"
+    content="TesseraNG: an independent Angular UI suite of 260+ standalone components (signals, OnPush) with one set of design tokens, light and dark themes, a data grid, Gantt, scheduler, rich-text editor, form builder and app shell. Docs, live demo and AI-agent files.">
+  <meta name="author" content="Abhishek Singh">
+  <meta name="theme-color" content="#0b0e14">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TesseraNG — Angular UI suite">
+  <meta property="og:description" content="260+ standalone Angular components with one set of design tokens, light and dark. Built to be read by AI coding agents too.">
+  <meta property="og:url" content="https://coderabhi.in/tesserang.html">
+  <meta property="og:image" content="https://coderabhi.in/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@only_abhishek">
+  <meta name="twitter:creator" content="@only_abhishek">
+  <meta name="twitter:image" content="https://coderabhi.in/assets/og-image.png">
+
+  <link rel="canonical" href="https://coderabhi.in/tesserang.html">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <script>
+    document.documentElement.className += ' js';
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site" id="siteHeader">
+    <div class="container head-inner">
+      <a href="index.html" class="brand"><img class="logo" src="assets/logo-mark.svg" width="34" height="24"
+          alt="coderabhi logo"> <span class="bname">code<i>rabhi</i></span></a>
+      <div class="head-right">
+        <nav class="menu" id="menu">
+          <a href="index.html#about">About</a>
+          <a href="index.html#skills">Skills</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#opensource">Open source</a>
+          <a href="articles/index.html">Articles</a>
+          <a class="ghost" href="index.html#contact">Get in touch</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container pkg-hero" id="top">
+      <h1 class="reveal">TesseraNG</h1>
+
+      <p class="pkg-sub reveal">An Angular UI suite built from tiles: 260+ standalone components, one set of design
+        tokens, light and dark. Forms, a data grid, Gantt, scheduler, charts, a rich-text editor, a form builder and an
+        app shell, written from scratch.</p>
+
+      <div class="pkg-badges reveal">
+        <span class="ok">1.0.0</span>
+        <span>MIT</span>
+        <span>Angular 20 · 21 · 22</span>
+        <span>Signals · OnPush</span>
+        <span>Coming soon on npm</span>
+      </div>
+
+      <div class="btn-row reveal">
+        <a class="btn primary" href="#demo">See it running</a>
+        <a class="btn" href="https://tesserang.dev" target="_blank" rel="noopener">Documentation</a>
+        <a class="btn" href="https://tesserang.com" target="_blank" rel="noopener">tesserang.com</a>
+      </div>
+    </div>
+
+    <!-- LIVE DEMO -->
+    <section id="demo">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker">Live demo</span>
+          <h2>A grid, a form, a theme switch</h2>
+          <p>This is the real library, built into a small app and embedded below. Sort and filter the grid, submit the
+            empty form to see validation, and flip between light and dark at the top.</p>
+        </div>
+
+        <div class="demo-wrap reveal">
+          <div class="demo-bar">
+            <i style="background:#f7768e"></i><i style="background:#e0af68"></i><i style="background:#57cf9a"></i>
+            <span style="margin-left:6px">demo</span>
+            <span class="spacer"></span>
+            <a href="demo/tesserang/index.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+          </div>
+          <iframe src="demo/tesserang/index.html" title="Live demo of TesseraNG" loading="lazy"></iframe>
+        </div>
+        <p class="demo-note reveal">The package is built from its own source for now, because 1.0.0 is not on npm
+          yet. The full component catalogue, with a playground, is on
+          <a style="color:var(--blue)" href="https://tesserang.dev" target="_blank" rel="noopener">tesserang.dev</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- USAGE -->
+    <section id="usage">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker">Usage</span>
+          <h2>Set up once, import what you use</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="reveal">
+            <div class="code-block" style="margin-bottom:16px">
+              <div class="cb-bar">install</div>
+              <pre><span class="c"># tesserang 1.0.0 is coming soon to npm.</span>
+<span class="c"># The install command goes here once it is published.</span></pre>
+            </div>
+
+            <div class="code-block" style="margin-bottom:16px">
+              <div class="cb-bar">angular.json</div>
+              <pre>"styles": [
+  <span class="g">"node_modules/tesserang/styles/tesserang.css"</span>,
+  "src/styles.css"
+]</pre>
+            </div>
+
+            <div class="code-block" style="margin-bottom:16px">
+              <div class="cb-bar">app.config.ts</div>
+              <pre><span class="b">import</span> { provideTesserang } <span class="b">from</span> <span class="g">'tesserang'</span>;
+
+<span class="b">export const</span> appConfig = {
+  providers: [
+    provideTesserang({ brand: <span class="g">'#2563eb'</span>, mode: <span class="g">'system'</span> }),
+  ],
+};</pre>
+            </div>
+
+            <div class="code-block">
+              <div class="cb-bar">component.ts</div>
+              <pre><span class="b">import</span> { TngButton } <span class="b">from</span> <span class="g">'tesserang'</span>;
+<span class="b">import</span> { TngDataGrid } <span class="b">from</span> <span class="g">'tesserang/data'</span>;
+
+<span class="y">@Component</span>({
+  imports: [TngButton, TngDataGrid],
+  template: <span class="g">`
+    &lt;button tng-button&gt;Save&lt;/button&gt;
+    &lt;tng-data-grid [data]="rows" [columns]="cols" /&gt;
+  `</span>,
+})</pre>
+            </div>
+          </div>
+
+          <div class="panel reveal">
+            <p>Every component is <strong>standalone</strong> and uses signal inputs, outputs and models. There are no
+              NgModules, <code style="color:var(--blue)">@Input</code> decorators or
+              <code style="color:var(--blue)">EventEmitter</code>s, and every component is OnPush.</p>
+            <p>It works with <strong>Angular 20, 21 and 22</strong>. The same controls bind to
+              <code style="color:var(--blue)">ngModel</code>, reactive forms and Signal Forms.</p>
+            <p><strong>Theming is CSS variables.</strong> Colours, radius, type and spacing are
+              <code style="color:var(--blue)">--tng-*</code> tokens. Dark mode is a
+              <code style="color:var(--blue)">data-tng-mode</code> attribute on the page, so one switch recolours
+              everything, and a brand colour is one setting.</p>
+            <p><code style="color:var(--blue)">provideTesserang()</code> is optional: without it the stylesheet
+              defaults apply.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTRY POINTS -->
+    <section id="entry-points">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker">Entry points</span>
+          <h2>Pay only for what you import</h2>
+          <p>The core is <code style="font-family:var(--mono);color:var(--blue)">tesserang</code>. The heavy families
+            are separate entry points, so an app that never imports them never ships them.</p>
+        </div>
+
+        <div class="api-scroll reveal">
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Import from</th>
+                <th>What is in it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>tesserang</td>
+                <td>The core: form controls, buttons, overlays, navigation, feedback, the app shell and theming.</td>
+              </tr>
+              <tr>
+                <td>tesserang/data</td>
+                <td>Data grid (virtual scrolling, sort, filters, selection, CSV export), spreadsheet and import wizard.
+                </td>
+              </tr>
+              <tr>
+                <td>tesserang/planning</td>
+                <td>Gantt chart, scheduler and resource timeline.</td>
+              </tr>
+              <tr>
+                <td>tesserang/editors</td>
+                <td>Rich-text, markdown and code editors, comment editor, reactions and file preview.</td>
+              </tr>
+              <tr>
+                <td>tesserang/forms</td>
+                <td>Form builder from a JSON schema, form wizard, filter builder and autosave indicator.</td>
+              </tr>
+              <tr>
+                <td>tesserang/viz</td>
+                <td>Heatmap, treemap-style and funnel charts, candlestick, KPI grid, mind map and network graph, as SVG.
+                </td>
+              </tr>
+              <tr>
+                <td>tesserang/chat</td>
+                <td>Chat thread, composer, typing indicator, citations and prompt suggestions.</td>
+              </tr>
+              <tr>
+                <td>tesserang/messaging</td>
+                <td>Email builder and editor, SMS composer and WhatsApp builder.</td>
+              </tr>
+              <tr>
+                <td>tesserang/media</td>
+                <td>Media player, lightbox and image cropper.</td>
+              </tr>
+              <tr>
+                <td>tesserang/files</td>
+                <td>File manager.</td>
+              </tr>
+              <tr>
+                <td>tesserang/diagrams</td>
+                <td>Flow editor and organization chart.</td>
+              </tr>
+              <tr>
+                <td>tesserang/geo</td>
+                <td>Choropleth map and location picker.</td>
+              </tr>
+              <tr>
+                <td>tesserang/blocks</td>
+                <td>Page blocks: hero, feature grid, FAQ, login card, one-time-code verification, API key list, docs
+                  layout.</td>
+              </tr>
+              <tr>
+                <td>tesserang/payments</td>
+                <td>Card, IBAN and VAT inputs, line items, instant checkout and payment gateways.</td>
+              </tr>
+              <tr>
+                <td>tesserang/chart</td>
+                <td>Bar, line and pie charts. Wraps
+                  <a style="color:var(--blue)" href="ngx-chart-kit.html">@angx/ngx-chart-kit</a> and needs it plus
+                  chart.js (Angular 21 or newer).</td>
+              </tr>
+              <tr>
+                <td>tesserang/captcha</td>
+                <td>Captcha component. Wraps
+                  <a style="color:var(--blue)" href="ngx-easy-captcha.html">@angx/ngx-easy-captcha</a>, which it needs
+                  (Angular 21 or newer).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="demo-note reveal">The two wrapper packages are optional: you only install them if you import
+          <code style="font-family:var(--mono)">tesserang/chart</code> or
+          <code style="font-family:var(--mono)">tesserang/captcha</code>.
+          For icons there is a separate optional package,
+          <a style="color:var(--blue)" href="tesserang-icons.html">tesserang-icons</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- AI -->
+    <section id="ai">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="kicker">For AI coding agents</span>
+          <h2>Written to be used correctly by an agent</h2>
+          <p>An assistant should not have to read the library's source to use it. The docs ship in machine-readable form,
+            generated from the same code and pages, so they stay in step with the library.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="panel reveal">
+            <p><a style="color:var(--blue)" href="https://tesserang.dev/llms.txt" target="_blank"
+                rel="noopener">llms.txt</a> indexes every page with a one-line description.</p>
+            <p><a style="color:var(--blue)" href="https://tesserang.dev/AGENTS.md" target="_blank"
+                rel="noopener">AGENTS.md</a> holds the rules: setup, forms, theming, overlays, pitfalls and an
+              "I need X, use Y" table.</p>
+            <p>Each docs page also exists as Markdown, and a machine-readable manifest lists every component's selector,
+              inputs, outputs and examples.</p>
+          </div>
+          <div class="panel reveal">
+            <p>An <strong>MCP server</strong> is part of the package, so an MCP client can search and read the docs
+              with no network.</p>
+            <p>The <strong><code style="color:var(--blue)">ng add</code> schematic</strong> installs the package, adds
+              the stylesheet to <code style="color:var(--blue)">angular.json</code> and registers
+              <code style="color:var(--blue)">provideTesserang()</code>. Running it twice changes nothing.</p>
+            <p>Both arrive with the npm release.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="get">
+      <div class="container">
+        <div class="contact reveal">
+          <h2>Free to use, MIT licensed</h2>
+          <p>Independent and written from scratch: no source from any other UI library. 1.0.0 is coming soon to npm.</p>
+          <div class="btn-row">
+            <a class="btn primary" href="https://tesserang.dev" target="_blank" rel="noopener">Read the docs</a>
+            <a class="btn" href="https://tesserang.com" target="_blank" rel="noopener">tesserang.com</a>
+            <a class="btn" href="tesserang-icons.html">tesserang-icons</a>
+          </div>
+          <p style="margin:26px 0 0"><a class="back-link" href="index.html#opensource">← All my open source work</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a class="foot-logo" href="index.html">
+        <img src="assets/logo-mark.svg" width="46" height="33" alt="">
+        <span>code<i>rabhi</i></span>
+      </a>
+    </div>
+    <div class="container foot-inner">
+      <span>© <span id="year">2026</span> Abhishek Singh · coderabhi.in</span>
+      <div class="foot-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#opensource">Open source</a>
+        <a href="https://tesserang.dev" target="_blank" rel="noopener">Docs</a>
+        <a href="https://tesserang.com" target="_blank" rel="noopener">tesserang.com</a>
+        <a href="articles/index.html">Articles</a>
+        <a href="https://aitranslate.in" target="_blank" rel="noopener">AITranslate</a>
+        <a href="https://x.com/only_abhishek" target="_blank" rel="noopener">X</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="page.js"></script>
+  <script src="stats.js"></script>
+  <script src="enhance.js"></script>
+</body>
+
+</html>

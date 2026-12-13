@@ -1,0 +1,73 @@
+:host {
+  display: block;
+  box-sizing: border-box;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px;
+  background: var(--tng-bg);
+  color: var(--tng-text);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.bar p,
+.hint {
+  margin: 2px 0 12px;
+  color: var(--tng-text-muted);
+  font-size: 0.85rem;
+}
+
+.panel {
+  background: var(--tng-surface);
+  border: 1px solid var(--tng-border);
+  border-radius: var(--tng-radius);
+  padding: 16px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.form {
+  display: grid;
+  gap: 6px;
+  max-width: 420px;
+}
+
+.form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.form .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.form button {
+  margin-top: 12px;
+  justify-self: start;
+}
+
+.err {
+  color: var(--tng-danger, #dc2626);
+  font-size: 0.8rem;
+}

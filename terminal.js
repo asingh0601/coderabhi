@@ -102,7 +102,7 @@
     github: 'https://github.com/asingh0601',
     npm: 'https://www.npmjs.com/~onlyabhishek',
     marketplace: 'https://marketplace.visualstudio.com/publishers/er-abhishek',
-    coffee: 'https://buymeacoffee.com/er.abhishek'
+    coffee: 'https://buymeacoffee.com/coderabhi'
   };
 
   var PAGES = {
@@ -115,7 +115,9 @@
     'ngx-modern-calendar': 'ngx-modern-calendar.html',
     'ngx-easy-captcha': 'ngx-easy-captcha.html',
     'ngx-chart-kit': 'ngx-chart-kit.html',
-    'ngx-admin-shell': 'ngx-admin-shell.html'
+    'ngx-admin-shell': 'ngx-admin-shell.html',
+    tesserang: 'tesserang.html',
+    'tesserang-icons': 'tesserang-icons.html'
   };
 
   function go(id) {
