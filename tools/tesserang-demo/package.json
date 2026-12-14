@@ -18,7 +18,7 @@
     "@angular/platform-browser": "^22.0.0",
     "@angular/router": "^22.0.0",
     "rxjs": "~7.8.0",
-    "tesserang": "^22.0.1",
+    "tesserang": "^22.0.2",
     "tesserang-icons": "^22.0.1",
     "tslib": "^2.3.0"
   },
